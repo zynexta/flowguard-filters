@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --brand-red: #d71920;
+  --brand-red-dark: #b31218;
+  --brand-black: #171717;
+  --brand-silver: #bfc0c2;
+  --surface-subtle: #f6f7f8;
+  --border-subtle: #e5e7eb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-dark: var(--brand-red-dark);
+  --color-brand-black: var(--brand-black);
+  --color-brand-silver: var(--brand-silver);
+  --color-surface-subtle: var(--surface-subtle);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Subtle industrial honeycomb pattern inspired by FlowGuard packaging */
+.bg-carbon-hex {
+  background-color: #171717;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(215, 25, 32, 0.08) 0%, transparent 45%),
+    linear-gradient(30deg, #1d1d1d 12%, transparent 12.5%, transparent 87%, #1d1d1d 87.5%, #1d1d1d),
+    linear-gradient(150deg, #1d1d1d 12%, transparent 12.5%, transparent 87%, #1d1d1d 87.5%, #1d1d1d),
+    linear-gradient(30deg, #1d1d1d 12%, transparent 12.5%, transparent 87%, #1d1d1d 87.5%, #1d1d1d),
+    linear-gradient(150deg, #1d1d1d 12%, transparent 12.5%, transparent 87%, #1d1d1d 87.5%, #1d1d1d),
+    linear-gradient(60deg, #222222 25%, transparent 25.5%, transparent 75%, #222222 75%, #222222),
+    linear-gradient(60deg, #222222 25%, transparent 25.5%, transparent 75%, #222222 75%, #222222);
+  background-size: 100% 100%, 28px 49px, 28px 49px, 28px 49px, 28px 49px, 28px 49px, 28px 49px;
+  background-position: 0 0, 0 0, 0 0, 14px 24.5px, 14px 24.5px, 0 0, 14px 24.5px;
+}
+
+/* Precision diagonal accent stripe */
+.bg-industrial-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(191, 192, 194, 0.14),
+    rgba(191, 192, 194, 0.14) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+}
+
+/* Dark diagonal carbon-weave background for feature cards section */
+.bg-carbon-diagonal {
+  background-color: #0d0e10;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 2px,
+    transparent 2px,
+    transparent 7px
+  );
+}

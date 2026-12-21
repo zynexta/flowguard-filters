@@ -1,0 +1,155 @@
+import React from "react";
+import Link from "next/link";
+import { Phone, MapPin, Building2, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { FlowGuardLogo } from "@/components/brand/FlowGuardLogo";
+import { COMPANY_INFO, buildWhatsAppUrl } from "@/lib/constants";
+
+export function Footer() {
+  const whatsappHref = buildWhatsAppUrl(
+    "Hello FlowGuard Filters, I would like to enquire about your automotive filter products."
+  );
+
+  return (
+    <footer className="bg-carbon-hex text-white border-t-4 border-[#D71920]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand Column */}
+          <div className="lg:col-span-1">
+            <FlowGuardLogo variant="dark" showTagline />
+            <p className="mt-4 text-sm leading-relaxed text-neutral-300">
+              Precision automotive filtration solutions engineered for dependable engine protection and clean performance.
+            </p>
+            <div className="mt-5 inline-flex items-center gap-2 border border-neutral-700 bg-neutral-900/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#BFC0C2]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#D71920]" />
+              Heavy Duty Performance
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#BFC0C2]">
+              Navigation
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <Link href="/" className="text-neutral-300 hover:text-white transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/products" className="text-neutral-300 hover:text-white transition-colors">
+                  Product Catalogue
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="text-neutral-300 hover:text-white transition-colors">
+                  About FlowGuard
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="text-neutral-300 hover:text-white transition-colors">
+                  Contact &amp; Enquiries
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin" className="text-neutral-400 hover:text-[#D71920] transition-colors">
+                  Admin Portal
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Product Categories */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#BFC0C2]">
+              Filter Categories
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <Link
+                  href="/products?category=air-filters"
+                  className="text-neutral-300 hover:text-white transition-colors"
+                >
+                  Air Filters
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/products?category=oil-filters"
+                  className="text-neutral-300 hover:text-white transition-colors"
+                >
+                  Oil Filters
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/products?category=fuel-filters"
+                  className="text-neutral-300 hover:text-white transition-colors"
+                >
+                  Fuel Filters
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/products?category=cabin-ac-filters"
+                  className="text-neutral-300 hover:text-white transition-colors"
+                >
+                  Cabin / AC Filters
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Company Contact */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#BFC0C2]">
+              Company Details
+            </h3>
+            <div className="mt-4 space-y-3 text-sm text-neutral-300">
+              <div className="flex items-start gap-2.5">
+                <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D71920]" />
+                <div>
+                  <p className="font-semibold text-white">{COMPANY_INFO.legalName}</p>
+                  <p className="text-neutral-400">Building: {COMPANY_INFO.building}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D71920]" />
+                <div>
+                  <p>{COMPANY_INFO.location}</p>
+                  <p className="text-neutral-400">Plot Number: {COMPANY_INFO.plotNumber}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 shrink-0 text-[#D71920]" />
+                <a
+                  href={COMPANY_INFO.phoneHref}
+                  className="font-semibold text-white hover:text-[#D71920] transition-colors"
+                >
+                  {COMPANY_INFO.phone}
+                </a>
+              </div>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1.5 bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] transition-colors"
+              >
+                WhatsApp Enquiry <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 border-t border-neutral-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+          <p>
+            &copy; {new Date().getFullYear()} {COMPANY_INFO.legalName}. All rights reserved.
+          </p>
+          <p className="tracking-wider uppercase text-[11px] text-[#BFC0C2]">
+            {COMPANY_INFO.tagline}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
