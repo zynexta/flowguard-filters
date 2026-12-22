@@ -7,19 +7,22 @@ import { Menu, X, Search, Phone, ChevronDown } from "lucide-react";
 import { FlowGuardLogo } from "@/components/brand/FlowGuardLogo";
 import { ProductSearchBox } from "@/components/products/ProductSearchBox";
 import { COMPANY_INFO } from "@/lib/constants";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { LanguageToggle } from "@/components/i18n/LanguageToggle";
 import type { CategoryDTO } from "@/types/catalogue";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
-  { href: "/categories", label: "Categories" },
-  { href: "/about", label: "About Us" },
-  { href: "/contact", label: "Contact Us" },
+  { href: "/", key: "nav.home" as const },
+  { href: "/products", key: "nav.products" as const },
+  { href: "/categories", key: "nav.categories" as const },
+  { href: "/about", key: "nav.about" as const },
+  { href: "/contact", key: "nav.contact" as const },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
+  const { t } = useLanguage();
   const [prevPathname, setPrevPathname] = useState(pathname);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -117,7 +120,7 @@ export function Navbar() {
                         : "text-neutral-800 hover:text-[#8B1218]"
                     )}
                   >
-                    {item.label}
+                    {t(item.key)}
                     <ChevronDown
                       className={cn(
                         "h-3 w-3 transition-transform duration-150",
@@ -172,7 +175,7 @@ export function Navbar() {
                     : "text-neutral-800 hover:text-[#8B1218]"
                 )}
               >
-                {item.label}
+                {t(item.key)}
                 {active && (
                   <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#8B1218]" />
                 )}
@@ -181,12 +184,16 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Desktop Search + Enquiry CTA + Mobile Controls */}
-        <div className="flex items-center gap-3">
-          <div className="hidden md:block w-56 xl:w-68">
+        {/* Right: Language Toggle + Desktop Search + Enquiry CTA + Mobile Controls */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div className="hidden md:inline-flex">
+            <LanguageToggle />
+          </div>
+
+          <div className="hidden md:block w-52 xl:w-64">
             <ProductSearchBox
               variant="navbar"
-              placeholder="Search name or code..."
+              placeholder={t("nav.searchPlaceholder")}
             />
           </div>
 
@@ -194,8 +201,12 @@ export function Navbar() {
             href="/contact"
             className="hidden sm:inline-flex items-center justify-center rounded-none bg-[#8B1218] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#680C11] shrink-0"
           >
-            Enquire Now
+            {t("nav.enquire")}
           </Link>
+
+          <div className="inline-flex md:hidden">
+            <LanguageToggle compact />
+          </div>
 
           {/* Mobile Search Toggle */}
           <button
@@ -260,7 +271,7 @@ export function Navbar() {
                         active ? "text-[#8B1218]" : "text-neutral-800"
                       )}
                     >
-                      <span>{item.label}</span>
+                      <span>{t(item.key)}</span>
                       <ChevronDown
                         className={cn(
                           "h-4 w-4 transition-transform",
@@ -276,7 +287,7 @@ export function Navbar() {
                           onClick={() => setMobileMenuOpen(false)}
                           className="block py-1.5 text-xs font-bold uppercase tracking-wider text-neutral-900 hover:text-[#8B1218]"
                         >
-                          All Categories
+                          {t("nav.allCategories")}
                         </Link>
                         {categories.map((cat) => (
                           <Link
@@ -309,7 +320,7 @@ export function Navbar() {
                       active ? "text-[#8B1218]" : "text-neutral-800"
                     )}
                   >
-                    {item.label}
+                    {t(item.key)}
                   </Link>
                 </li>
               );
@@ -327,7 +338,7 @@ export function Navbar() {
               href="/contact"
               className="inline-flex items-center justify-center bg-[#8B1218] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
             >
-              Enquire Now
+              {t("nav.enquire")}
             </Link>
           </div>
         </nav>

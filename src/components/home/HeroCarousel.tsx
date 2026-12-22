@@ -5,15 +5,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { TranslationKey } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 interface HeroSlide {
   id: number;
   image: string;
-  eyebrow: string;
-  headline: string;
-  description: string;
-  ctaLabel: string;
+  eyebrowKey: TranslationKey;
+  headlineKey: TranslationKey;
+  descKey: TranslationKey;
+  ctaKey: TranslationKey;
   ctaHref: string;
 }
 
@@ -21,46 +23,43 @@ const SLIDES: HeroSlide[] = [
   {
     id: 1,
     image: "/images/hero-1.jpg",
-    eyebrow: "PRECISION AUTOMOTIVE FILTRATION",
-    headline: "ENGINEERED FOR PURE PERFORMANCE.",
-    description:
-      "Precision-pleated air, oil, fuel, and cabin filtration crafted to protect modern powertrains in every driving condition.",
-    ctaLabel: "EXPLORE PRODUCTS",
+    eyebrowKey: "hero.slide1.eyebrow",
+    headlineKey: "hero.slide1.headline",
+    descKey: "hero.slide1.desc",
+    ctaKey: "hero.slide1.cta",
     ctaHref: "/products",
   },
   {
     id: 2,
     image: "/images/hero-2.jpg",
-    eyebrow: "HEAVY-DUTY ENGINE PROTECTION",
-    headline: "BUILT TO PROTECT EVERY MILE.",
-    description:
-      "Resilient multi-layer media and precision-machined seals engineered for sustained flow and engine longevity.",
-    ctaLabel: "VIEW OUR RANGE",
+    eyebrowKey: "hero.slide2.eyebrow",
+    headlineKey: "hero.slide2.headline",
+    descKey: "hero.slide2.desc",
+    ctaKey: "hero.slide2.cta",
     ctaHref: "/products",
   },
   {
     id: 3,
     image: "/images/hero-3.jpg",
-    eyebrow: "QUALITY FILTRATION FOR A CLEANER TOMORROW",
-    headline: "THE BENCHMARK IN CLEAN FILTRATION.",
-    description:
-      "Dependable filtration solutions across passenger and commercial fleets, backed by FlowGuard standards.",
-    ctaLabel: "DISCOVER FLOWGUARD",
+    eyebrowKey: "hero.slide3.eyebrow",
+    headlineKey: "hero.slide3.headline",
+    descKey: "hero.slide3.desc",
+    ctaKey: "hero.slide3.cta",
     ctaHref: "/about",
   },
   {
     id: 4,
     image: "/images/hero-4.jpg",
-    eyebrow: "PURE WATER FILTRATION SYSTEMS",
-    headline: "CLEAN WATER. BUILT TO LAST.",
-    description:
-      "Inline T33, PP sediment, CTO carbon block, GAC, and pleated water filter cartridges for residential and commercial purification.",
-    ctaLabel: "EXPLORE WATER FILTERS",
+    eyebrowKey: "hero.slide4.eyebrow",
+    headlineKey: "hero.slide4.headline",
+    descKey: "hero.slide4.desc",
+    ctaKey: "hero.slide4.cta",
     ctaHref: "/products?category=inline-water-filter-cartridges",
   },
 ];
 
 export function HeroCarousel() {
+  const { t } = useLanguage();
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -101,7 +100,7 @@ export function HeroCarousel() {
             >
               <Image
                 src={slide.image}
-                alt={slide.headline}
+                alt={t(slide.headlineKey)}
                 fill
                 priority
                 sizes="100vw"
@@ -124,7 +123,7 @@ export function HeroCarousel() {
           >
             <Image
               src={slide.image}
-              alt={slide.headline}
+              alt={t(slide.headlineKey)}
               fill
               priority
               sizes="100vw"
@@ -149,16 +148,16 @@ export function HeroCarousel() {
               >
                 <div className="inline-flex items-center border-l-4 border-[#8B1218] pl-3 py-0.5">
                   <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#BFC0C2]">
-                    {slide.eyebrow}
+                    {t(slide.eyebrowKey)}
                   </span>
                 </div>
 
                 <h1 className="mt-3 text-2xl font-black uppercase tracking-tight text-white sm:text-4xl lg:text-[42px] lg:leading-[1.1]">
-                  {slide.headline}
+                  {t(slide.headlineKey)}
                 </h1>
 
                 <p className="mt-3.5 max-w-md text-sm leading-relaxed text-neutral-300 sm:text-base">
-                  {slide.description}
+                  {t(slide.descKey)}
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -166,14 +165,14 @@ export function HeroCarousel() {
                     href={slide.ctaHref}
                     className="inline-flex items-center gap-2 bg-[#8B1218] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#680C11]"
                   >
-                    {slide.ctaLabel}
+                    {t(slide.ctaKey)}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/contact"
                     className="inline-flex items-center gap-2 border border-[#BFC0C2]/50 bg-black/40 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-xs transition-colors hover:border-white hover:bg-white hover:text-[#171717]"
                   >
-                    Enquire Now
+                    {t("nav.enquire")}
                   </Link>
                 </div>
               </motion.div>
@@ -193,7 +192,7 @@ export function HeroCarousel() {
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  aria-label={`Go to slide ${idx + 1}: ${s.headline}`}
+                  aria-label={`Go to slide ${idx + 1}: ${t(s.headlineKey)}`}
                   onClick={() => setCurrent(idx)}
                   className={cn(
                     "h-1.5 transition-all duration-300",

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { T } from "@/components/i18n/T";
 import type { CategoryDTO } from "@/types/catalogue";
 
 interface CategoriesRowProps {
@@ -99,7 +100,7 @@ export function CategoriesRow({ categories }: CategoriesRowProps) {
                   </p>
                 )}
                 <div className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#8B1218]">
-                  Explore Range <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+                  <T k="home.categories.explore" /> <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                 </div>
               </div>
               </Link>

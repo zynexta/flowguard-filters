@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { T } from "@/components/i18n/T";
 import type { ProductDTO } from "@/types/catalogue";
 
 interface FeaturedProductsRowProps {
@@ -46,10 +47,10 @@ export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B1218]">
-            Core Catalogue
+            <T k="home.featured.eyebrow" />
           </span>
           <h2 className="mt-1 text-3xl font-black tracking-tight text-neutral-900">
-            Featured Filters
+            <T k="home.featured.title" />
           </h2>
         </div>
 
@@ -81,7 +82,7 @@ export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
             href="/products"
             className="inline-flex items-center gap-2 bg-[#171717] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#8B1218] transition-colors"
           >
-            View All Products <ArrowRight className="h-4 w-4" />
+            <T k="home.featured.viewAll" /> <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
         </div>

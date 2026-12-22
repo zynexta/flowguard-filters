@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Phone, MapPin, Building2, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { FlowGuardLogo } from "@/components/brand/FlowGuardLogo";
+import { T } from "@/components/i18n/T";
 import { COMPANY_INFO, buildWhatsAppUrl } from "@/lib/constants";
 
 export function Footer() {
@@ -17,11 +18,11 @@ export function Footer() {
           <div className="border border-white/10 bg-white/[0.03] p-4 md:border-0 md:bg-transparent md:p-0 lg:col-span-1">
             <FlowGuardLogo variant="dark" showTagline />
             <p className="mt-3 sm:mt-4 text-xs sm:text-sm leading-relaxed text-neutral-300">
-              Precision automotive &amp; water filtration solutions engineered for dependable protection and clean performance.
+              <T k="footer.desc" />
             </p>
             <div className="mt-4 sm:mt-5 inline-flex items-center gap-2 border border-neutral-700 bg-neutral-900/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#BFC0C2]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#8B1218]" />
-              Heavy Duty Performance
+              <T k="footer.badge" />
             </div>
           </div>
 
@@ -30,7 +31,7 @@ export function Footer() {
             {/* Quick Links */}
             <div className="border border-white/10 bg-white/[0.03] p-4 md:border-0 md:bg-transparent md:p-0">
               <h3 className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#BFC0C2]">
-                Navigation
+                <T k="footer.navigation" />
               </h3>
               <ul className="mt-3 sm:mt-4 space-y-2 sm:space-y-2.5 text-xs sm:text-sm">
               <li>
@@ -64,7 +65,7 @@ export function Footer() {
           {/* Product Categories */}
             <div className="border border-white/10 bg-white/[0.03] p-4 md:border-0 md:bg-transparent md:p-0">
               <h3 className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#BFC0C2]">
-                Filter Categories
+                <T k="footer.categories" />
               </h3>
               <ul className="mt-3 sm:mt-4 space-y-2 sm:space-y-2.5 text-xs sm:text-sm">
                 <li>
@@ -122,7 +123,7 @@ export function Footer() {
           {/* Company Contact */}
           <div className="border border-white/10 bg-white/[0.03] p-4 md:border-0 md:bg-transparent md:p-0">
             <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#BFC0C2]">
-              Company Details
+              <T k="footer.company" />
             </h3>
             <div className="mt-4 space-y-3 text-sm text-neutral-300">
               <div className="flex items-start gap-2.5">
@@ -154,7 +155,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="mt-2 inline-flex items-center gap-1.5 bg-[#8B1218] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
               >
-                WhatsApp Enquiry <ArrowUpRight className="h-3.5 w-3.5" />
+                <T k="footer.whatsapp" /> <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>

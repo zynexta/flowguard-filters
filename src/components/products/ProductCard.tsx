@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import { T } from "@/components/i18n/T";
 import type { ProductDTO } from "@/types/catalogue";
 
 interface ProductCardProps {
@@ -38,12 +39,12 @@ export function ProductCard({ product }: ProductCardProps) {
           {product.isAvailable ? (
             <span className="inline-flex shrink-0 items-center gap-0.5 sm:gap-1 text-[10px] sm:text-[11px] font-medium text-emerald-700">
               <CheckCircle2 className="h-3 w-3" />
-              In Stock
+              <T k="card.inStock" />
             </span>
           ) : (
             <span className="inline-flex shrink-0 items-center gap-0.5 sm:gap-1 text-[10px] sm:text-[11px] font-medium text-amber-700">
               <Clock className="h-3 w-3" />
-              On Order
+              <T k="card.onOrder" />
             </span>
           )}
         </div>
@@ -61,7 +62,7 @@ export function ProductCard({ product }: ProductCardProps) {
             href={`/products/${product.slug}`}
             className="inline-flex w-full items-center justify-between bg-neutral-900 px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#8B1218]"
           >
-            <span>View Details</span>
+            <span><T k="card.viewDetails" /></span>
             <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>

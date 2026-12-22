@@ -13,6 +13,7 @@ import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { CategoriesRow } from "@/components/home/CategoriesRow";
 import { FeaturedProductsRow } from "@/components/home/FeaturedProductsRow";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { T } from "@/components/i18n/T";
 import { ProductSearchBox } from "@/components/products/ProductSearchBox";
 import { ProductCard } from "@/components/products/ProductCard";
 import { getCategories, getFeaturedProducts, getProducts } from "@/lib/catalogue";
@@ -141,10 +142,10 @@ export default async function HomePage() {
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8B1218]">
-                  Instant Catalogue Lookup
+                  <T k="home.lookup.eyebrow" />
                 </span>
                 <h2 className="mt-0.5 text-lg font-bold tracking-tight text-neutral-900">
-                  Find Your FlowGuard Filter
+                  <T k="home.lookup.title" />
                 </h2>
               </div>
               <div className="w-full md:max-w-xl">
@@ -164,10 +165,10 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <ScrollReveal direction="right" className="lg:col-span-6">
               <span className="inline-block border-l-4 border-[#8B1218] pl-3 text-xs font-bold uppercase tracking-[0.2em] text-neutral-500">
-                About FlowGuard Filters
+                <T k="home.about.eyebrow" />
               </span>
               <h2 className="mt-3 text-3xl font-black tracking-tight text-neutral-900 sm:text-4xl">
-                Quality Filtration For A Cleaner Tomorrow
+                <T k="home.about.title" />
               </h2>
               <p className="mt-4 text-base leading-relaxed text-neutral-600">
                 Supplied by <strong className="text-neutral-900">{COMPANY_INFO.legalName}</strong>,
@@ -195,14 +196,14 @@ export default async function HomePage() {
                   href="/products"
                   className="inline-flex items-center gap-2 bg-[#171717] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#8B1218] transition-colors"
                 >
-                  Browse Full Catalogue
+                  <T k="home.about.browse" />
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/about"
                   className="inline-flex items-center gap-2 border border-neutral-300 px-6 py-3 text-xs font-bold uppercase tracking-wider text-neutral-900 hover:border-neutral-900 transition-colors"
                 >
-                  Brand Overview
+                  <T k="home.about.overview" />
                 </Link>
               </div>
             </ScrollReveal>
@@ -234,17 +235,17 @@ export default async function HomePage() {
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B1218]">
-                  Filtration Systems
+                  <T k="home.categories.eyebrow" />
                 </span>
                 <h2 className="mt-1 text-3xl font-black tracking-tight text-white">
-                  Product Categories
+                  <T k="home.categories.title" />
                 </h2>
               </div>
               <Link
                 href="/categories"
                 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neutral-200 hover:text-white transition-colors"
               >
-                View All Categories <ArrowRight className="h-4 w-4 text-[#8B1218]" />
+                <T k="home.categories.viewAll" /> <ArrowRight className="h-4 w-4 text-[#8B1218]" />
               </Link>
             </div>
           </ScrollReveal>
@@ -268,17 +269,17 @@ export default async function HomePage() {
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B1218]">
-                    Water Purification
+                    <T k="home.water.eyebrow" />
                   </span>
                   <h2 className="mt-1 text-3xl font-black tracking-tight text-neutral-900">
-                    Inline Water Filter Cartridges
+                    <T k="home.water.title" />
                   </h2>
                 </div>
                 <Link
                   href="/products?category=inline-water-filter-cartridges"
                   className="inline-flex items-center gap-2 bg-[#171717] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#8B1218] transition-colors"
                 >
-                  View All Water Filters <ArrowRight className="h-4 w-4" />
+                  <T k="home.water.viewAll" /> <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </ScrollReveal>
@@ -300,13 +301,13 @@ export default async function HomePage() {
           <ScrollReveal>
             <div className="max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B1218]">
-                Performance &amp; Reliability
+                <T k="home.why.eyebrow" />
               </span>
               <h2 className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl">
-                Why Choose FlowGuard Filters
+                <T k="home.why.title" />
               </h2>
               <p className="mt-3 text-base text-neutral-300">
-                Built around consistent filtration quality, durable sealing, and dependable support for automotive workshops and trade partners.
+                <T k="home.why.subtitle" />
               </p>
             </div>
           </ScrollReveal>
@@ -359,10 +360,10 @@ export default async function HomePage() {
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B1218]">
-                  Trade &amp; Wholesale
+                  <T k="home.steps.eyebrow" />
                 </span>
                 <h2 className="mt-1 text-2xl font-black tracking-tight text-neutral-900 sm:text-3xl">
-                  Simple Bulk Ordering Process
+                  <T k="home.steps.title" />
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-neutral-600">
@@ -402,10 +403,10 @@ export default async function HomePage() {
               {COMPANY_INFO.legalName}
             </p>
             <h2 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
-              Need Filter Specifications or Wholesale Availability?
+              <T k="home.cta.title" />
             </h2>
             <p className="mt-2 text-sm sm:text-base text-white/90">
-              Reach our team directly by phone, WhatsApp, or enquiry form for fast part-code assistance.
+              <T k="home.cta.subtitle" />
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
@@ -415,13 +416,13 @@ export default async function HomePage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#171717] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-black transition-colors"
             >
-              WhatsApp Enquiry <ArrowRight className="h-4 w-4" />
+              <T k="home.cta.whatsapp" /> <ArrowRight className="h-4 w-4" />
             </a>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 border border-white bg-transparent px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-white hover:text-[#8B1218] transition-colors"
             >
-              Contact Us
+              <T k="home.cta.contact" />
             </Link>
           </div>
           </div>
