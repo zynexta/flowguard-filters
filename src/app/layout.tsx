@@ -12,7 +12,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -21,7 +27,12 @@ export const metadata: Metadata = {
     template: "%s | FlowGuard Filters",
   },
   description:
-    "FlowGuard Filters by FLOW GUARD AUTO ACCESSORIES TRADING L.L.C. — Automotive air, oil, fuel, and cabin/AC filtration solutions engineered for dependable performance.",
+    "FlowGuard Filters by FLOW GUARD AUTO ACCESSORIES TRADING L.L.C. — Automotive air, oil, fuel, cabin/AC, coolant & inline water filtration solutions.",
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
   keywords: [
     "FlowGuard Filters",
     "Automotive Filters",
@@ -40,13 +51,13 @@ export const metadata: Metadata = {
     siteName: "FlowGuard Filters",
     title: "FlowGuard Filters | Quality Filtration For A Cleaner Tomorrow",
     description:
-      "Automotive air, oil, fuel, and cabin/AC filtration solutions by FLOW GUARD AUTO ACCESSORIES TRADING L.L.C.",
+      "Automotive air, oil, fuel, cabin/AC, coolant & inline water filtration solutions by FLOW GUARD AUTO ACCESSORIES TRADING L.L.C.",
     images: [
       {
         url: "/images/hero-1.jpg",
         width: 1200,
         height: 675,
-        alt: "FlowGuard Automotive Filters",
+        alt: "FlowGuard Filters — Automotive & Water Filtration",
       },
     ],
   },
@@ -54,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "FlowGuard Filters | Quality Filtration For A Cleaner Tomorrow",
     description:
-      "Automotive air, oil, fuel, and cabin/AC filtration solutions by FLOW GUARD AUTO ACCESSORIES TRADING L.L.C.",
+      "Automotive air, oil, fuel, cabin/AC, coolant & inline water filtration solutions by FLOW GUARD AUTO ACCESSORIES TRADING L.L.C.",
     images: ["/images/hero-1.jpg"],
   },
   robots: {
