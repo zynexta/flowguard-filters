@@ -250,7 +250,7 @@ export default async function HomePage() {
                 <Link
                   key={cat.id}
                   href={`/products?category=${cat.slug}`}
-                  className="group flex flex-col border border-white/10 bg-white transition-all hover:border-[#8B1218] hover:shadow-[0_0_24px_rgba(139,18,24,0.28)]"
+                  className="group flex flex-col border-2 border-[#8B1218] bg-white transition-all hover:border-[#A3161D] hover:shadow-[0_0_24px_rgba(139,18,24,0.35)]"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F7F7] border-b border-neutral-100">
                     {cat.image && (
