@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { motion } from "framer-motion";
 import type { CategoryDTO } from "@/types/catalogue";
 
 interface CategoriesRowProps {
@@ -55,14 +56,25 @@ export function CategoriesRow({ categories }: CategoriesRowProps) {
         onScroll={updateScrollHints}
         className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:flex xl:flex-nowrap xl:gap-4 xl:overflow-x-auto xl:pb-2 xl:snap-x xl:snap-mandatory xl:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {categories.map((cat) => {
+        {categories.map((cat, idx) => {
           const count = cat._count?.products ?? 0;
           return (
-            <Link
+            <motion.div
               key={cat.id}
-              href={`/products?category=${cat.slug}`}
-              className="group flex flex-col border-2 border-[#8B1218] bg-white transition-all hover:border-[#A3161D] hover:shadow-[0_0_24px_rgba(139,18,24,0.35)] xl:w-[calc((100%-80px)/6)] xl:shrink-0 xl:snap-start"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{
+                duration: 0.45,
+                delay: Math.min(idx * 0.06, 0.36),
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex xl:w-[calc((100%-80px)/6)] xl:shrink-0 xl:snap-start"
             >
+              <Link
+                href={`/products?category=${cat.slug}`}
+                className="group flex w-full flex-col border-2 border-[#8B1218] bg-white transition-all duration-200 hover:-translate-y-1 hover:border-[#A3161D] hover:shadow-[0_0_24px_rgba(139,18,24,0.35)]"
+              >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F7F7] border-b border-neutral-100">
                 {cat.image && (
                   <Image
@@ -90,7 +102,8 @@ export function CategoriesRow({ categories }: CategoriesRowProps) {
                   Explore Range <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                 </div>
               </div>
-            </Link>
+              </Link>
+            </motion.div>
           );
         })}
       </div>

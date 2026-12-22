@@ -3,7 +3,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { motion } from "framer-motion";
 import { ProductCard } from "@/components/products/ProductCard";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import type { ProductDTO } from "@/types/catalogue";
 
 interface FeaturedProductsRowProps {
@@ -40,7 +42,8 @@ export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
 
   return (
     <div>
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <ScrollReveal>
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B1218]">
             Core Catalogue
@@ -81,7 +84,8 @@ export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
             View All Products <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-      </div>
+        </div>
+      </ScrollReveal>
 
       {products.length === 0 ? (
         <div className="mt-8 border border-dashed border-neutral-300 bg-[#F6F7F8] p-10 text-center">
@@ -96,13 +100,21 @@ export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
           onScroll={updateScrollHints}
           className="flex snap-x snap-mandatory gap-3 sm:gap-5 overflow-x-auto pb-2 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {products.map((product) => (
-            <div
+          {products.map((product, idx) => (
+            <motion.div
               key={product.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{
+                duration: 0.45,
+                delay: Math.min(idx * 0.06, 0.3),
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="w-[calc(50%-6px)] sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] shrink-0 snap-start flex [&>*]:w-full"
             >
               <ProductCard product={product} />
-            </div>
+            </motion.div>
           ))}
         </div>
 

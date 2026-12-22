@@ -10,7 +10,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <article className="group flex flex-col border border-neutral-200 bg-white transition-all duration-200 hover:border-neutral-400 hover:shadow-md">
+    <article className="group flex flex-col border border-neutral-200 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-neutral-400 hover:shadow-md">
       {/* Top crimson accent line on hover */}
       <div className="h-[3px] w-full bg-neutral-100 transition-colors duration-200 group-hover:bg-[#8B1218]" />
 

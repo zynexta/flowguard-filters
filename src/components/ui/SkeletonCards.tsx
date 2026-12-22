@@ -41,3 +41,4 @@ export function CategoryCardSkeleton({ dark = false }: { dark?: boolean }) {
     </div>
   );
 }
+
