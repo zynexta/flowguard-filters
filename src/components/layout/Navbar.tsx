@@ -20,12 +20,21 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
   const [categories, setCategories] = useState<CategoryDTO[]>([]);
+
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setMobileMenuOpen(false);
+    setMobileSearchOpen(false);
+    setCategoriesOpen(false);
+    setMobileCategoriesOpen(false);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -48,13 +57,6 @@ export function Navbar() {
       active = false;
     };
   }, []);
-
-  useEffect(() => {
-    setMobileMenuOpen(false);
-    setMobileSearchOpen(false);
-    setCategoriesOpen(false);
-    setMobileCategoriesOpen(false);
-  }, [pathname]);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";

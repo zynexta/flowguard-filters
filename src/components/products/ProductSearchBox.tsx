@@ -51,8 +51,6 @@ export function ProductSearchBox({
   useEffect(() => {
     const trimmed = query.trim();
     if (!trimmed) {
-      setResults([]);
-      setIsLoading(false);
       return;
     }
 
@@ -117,8 +115,13 @@ export function ProductSearchBox({
           autoFocus={autoFocus}
           onFocus={() => setIsOpen(true)}
           onChange={(e) => {
-            setQuery(e.target.value);
+            const val = e.target.value;
+            setQuery(val);
             setIsOpen(true);
+            if (!val.trim()) {
+              setResults([]);
+              setIsLoading(false);
+            }
           }}
           placeholder={placeholder}
           aria-label="Search automotive filters"

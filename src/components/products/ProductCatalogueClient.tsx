@@ -45,13 +45,17 @@ export function ProductCatalogueClient({
     return () => window.removeEventListener("resize", checkCategoryScroll);
   }, [categories]);
 
-  // Sync if URL query params change externally (e.g. from Navbar search)
-  useEffect(() => {
+  const searchKey = searchParams.toString();
+  const [prevSearchKey, setPrevSearchKey] = useState(searchKey);
+
+  if (prevSearchKey !== searchKey) {
+    setPrevSearchKey(searchKey);
     const urlQ = searchParams.get("q") || "";
     const urlCat = searchParams.get("category") || "all";
     setQuery(urlQ);
     setSelectedCategory(urlCat);
-  }, [searchParams]);
+    setVisibleCount(PAGE_SIZE);
+  }
 
   // Query backend API in real time as user types or switches category
   useEffect(() => {
@@ -96,19 +100,16 @@ export function ProductCatalogueClient({
 
   const handleCategoryChange = (slug: string) => {
     setSelectedCategory(slug);
+    setVisibleCount(PAGE_SIZE);
     updateUrl(query, slug);
   };
 
   const handleClearFilters = () => {
     setQuery("");
     setSelectedCategory("all");
+    setVisibleCount(PAGE_SIZE);
     router.replace("/products", { scroll: false });
   };
-
-  // Reset pagination when filters change
-  useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [query, selectedCategory]);
 
   const visibleProducts = useMemo(
     () => products.slice(0, visibleCount),
@@ -134,6 +135,7 @@ export function ProductCatalogueClient({
               onChange={(e) => {
                 const val = e.target.value;
                 setQuery(val);
+                setVisibleCount(PAGE_SIZE);
                 updateUrl(val, selectedCategory);
               }}
               placeholder="Filter by name, FlowGuard code, OEM or Fleetguard no..."
@@ -145,6 +147,7 @@ export function ProductCatalogueClient({
                 type="button"
                 onClick={() => {
                   setQuery("");
+                  setVisibleCount(PAGE_SIZE);
                   updateUrl("", selectedCategory);
                 }}
                 aria-label="Clear search"
