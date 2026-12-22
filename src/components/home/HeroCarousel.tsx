@@ -88,8 +88,8 @@ export function HeroCarousel() {
       className="relative w-full overflow-hidden bg-[#171717] text-white"
     >
       <div className="relative flex flex-col sm:block min-h-[600px] sm:min-h-0 sm:h-[560px] lg:h-[640px] w-full">
-        {/* Mobile 16:9 Showcase Image (un-cropped, no text overlap) */}
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141416] sm:hidden">
+        {/* Mobile 16:9 Showcase Image (shown below copy on mobile, un-cropped) */}
+        <div className="order-2 relative aspect-[16/9] w-full overflow-hidden bg-[#141416] mb-16 sm:hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={`mobile-img-${slide.id}`}
@@ -107,7 +107,7 @@ export function HeroCarousel() {
                 sizes="100vw"
                 className="object-cover object-right"
               />
-              <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#171717] to-transparent" />
+              <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#171717] to-transparent" />
             </motion.div>
           </AnimatePresence>
         </div>
@@ -135,8 +135,8 @@ export function HeroCarousel() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Left Content Overlay (Below image on mobile, overlaid on desktop) */}
-        <div className="relative z-10 mx-auto flex flex-1 sm:h-full max-w-7xl items-center px-4 pt-4 pb-20 sm:py-0 sm:px-6 lg:px-8">
+        {/* Left Content Overlay (First on mobile, overlaid on desktop) */}
+        <div className="order-1 relative z-10 mx-auto flex flex-1 sm:h-full max-w-7xl items-center px-4 pt-8 pb-4 sm:py-0 sm:px-6 lg:px-8">
           <div className="max-w-xl">
             <AnimatePresence mode="wait">
               <motion.div
