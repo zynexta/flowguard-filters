@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Search, X, SlidersHorizontal, PackageSearch, Loader2, ChevronRight } from "lucide-react";
 import type { CategoryDTO, ProductDTO } from "@/types/catalogue";
 import { ProductCard } from "@/components/products/ProductCard";
+import { ProductCardSkeleton } from "@/components/ui/SkeletonCards";
 import { cn } from "@/lib/utils";
 
 interface ProductCatalogueClientProps {
@@ -253,8 +254,14 @@ export function ProductCatalogueClient({
         </div>
       </div>
 
-      {/* Product Grid or Empty State */}
-      {products.length > 0 ? (
+      {/* Product Grid, Loading Skeletons, or Empty State */}
+      {isLoading ? (
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+          {Array.from({ length: 8 }).map((_, idx) => (
+            <ProductCardSkeleton key={idx} />
+          ))}
+        </div>
+      ) : products.length > 0 ? (
         <div className="space-y-8">
           <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
             {visibleProducts.map((product) => (

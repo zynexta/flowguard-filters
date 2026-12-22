@@ -38,6 +38,16 @@ export function CategoriesRow({ categories }: CategoriesRowProps) {
     });
   };
 
+  if (categories.length === 0) {
+    return (
+      <div className="mt-8 border border-dashed border-white/20 bg-white/5 p-10 text-center">
+        <p className="text-sm text-neutral-300">
+          No product categories available yet. Add categories from the Admin Dashboard.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="relative mt-8 sm:mt-10">
       <div
@@ -110,3 +120,4 @@ export function CategoriesRow({ categories }: CategoriesRowProps) {
     </div>
   );
 }
+

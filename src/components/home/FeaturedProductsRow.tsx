@@ -83,6 +83,13 @@ export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
         </div>
       </div>
 
+      {products.length === 0 ? (
+        <div className="mt-8 border border-dashed border-neutral-300 bg-[#F6F7F8] p-10 text-center">
+          <p className="text-sm text-neutral-600">
+            No featured filters selected yet. Mark products as Featured in the Admin Dashboard.
+          </p>
+        </div>
+      ) : (
       <div className="relative mt-8">
         <div
           ref={scrollRef}
@@ -122,6 +129,7 @@ export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
           </button>
         )}
       </div>
+      )}
     </div>
   );
 }
