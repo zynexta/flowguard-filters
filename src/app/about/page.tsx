@@ -70,7 +70,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <span className="border-l-4 border-[#D71920] pl-3 text-xs font-bold uppercase tracking-[0.2em] text-neutral-500">
+              <span className="border-l-4 border-[#8B1218] pl-3 text-xs font-bold uppercase tracking-[0.2em] text-neutral-500">
                 Company Overview
               </span>
               <h2 className="mt-3 text-3xl font-black tracking-tight text-neutral-900">
@@ -90,7 +90,7 @@ export default function AboutPage() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2 bg-[#D71920] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#8B1218] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
                 >
                   Explore Product Catalogue <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -117,7 +117,7 @@ export default function AboutPage() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="border border-neutral-200 bg-[#F6F7F8] p-4">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#8B1218]">
                     Core Focus
                   </p>
                   <p className="mt-1 text-base font-bold text-neutral-900">
@@ -128,7 +128,7 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <div className="border border-neutral-200 bg-[#F6F7F8] p-4">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#8B1218]">
                     Location
                   </p>
                   <p className="mt-1 text-base font-bold text-neutral-900">
@@ -148,7 +148,7 @@ export default function AboutPage() {
       <section className="border-t border-neutral-200 bg-[#F6F7F8] py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D71920]">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B1218]">
               Our Principles
             </span>
             <h2 className="mt-2 text-3xl font-black tracking-tight text-neutral-900">
@@ -162,7 +162,7 @@ export default function AboutPage() {
               return (
                 <div key={val.title} className="border border-neutral-200 bg-white p-6">
                   <div className="inline-flex h-10 w-10 items-center justify-center bg-[#171717] text-white">
-                    <Icon className="h-5 w-5 text-[#D71920]" />
+                    <Icon className="h-5 w-5 text-[#8B1218]" />
                   </div>
                   <h3 className="mt-4 text-base font-bold text-neutral-900">{val.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-neutral-600">

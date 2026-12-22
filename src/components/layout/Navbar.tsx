@@ -24,6 +24,7 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
   const [categories, setCategories] = useState<CategoryDTO[]>([]);
 
   useEffect(() => {
@@ -52,6 +53,7 @@ export function Navbar() {
     setMobileMenuOpen(false);
     setMobileSearchOpen(false);
     setCategoriesOpen(false);
+    setMobileCategoriesOpen(false);
   }, [pathname]);
 
   const isActive = (href: string) => {
@@ -76,9 +78,9 @@ export function Navbar() {
           </span>
           <a
             href={COMPANY_INFO.phoneHref}
-            className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#D71920] transition-colors"
+            className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#8B1218] transition-colors"
           >
-            <Phone className="h-3 w-3 text-[#D71920]" />
+            <Phone className="h-3 w-3 text-[#8B1218]" />
             {COMPANY_INFO.phone}
           </a>
         </div>
@@ -109,8 +111,8 @@ export function Navbar() {
                     className={cn(
                       "relative inline-flex items-center gap-1 whitespace-nowrap py-1.5 text-[11.5px] xl:text-xs font-bold uppercase tracking-wider transition-colors",
                       active
-                        ? "text-[#D71920]"
-                        : "text-neutral-800 hover:text-[#D71920]"
+                        ? "text-[#8B1218]"
+                        : "text-neutral-800 hover:text-[#8B1218]"
                     )}
                   >
                     {item.label}
@@ -121,18 +123,18 @@ export function Navbar() {
                       )}
                     />
                     {active && (
-                      <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D71920]" />
+                      <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#8B1218]" />
                     )}
                   </Link>
 
                   {categoriesOpen && (
                     <div className="absolute left-0 top-full z-50 w-64 border border-neutral-200 bg-white pt-1 shadow-xl">
-                      <div className="border-t-2 border-[#D71920] py-1.5">
+                      <div className="border-t-2 border-[#8B1218] py-1.5">
                         {categories.map((cat) => (
                           <Link
                             key={cat.id}
                             href={`/products?category=${cat.slug}`}
-                            className="flex items-center justify-between px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-neutral-800 hover:bg-neutral-50 hover:text-[#D71920] transition-colors"
+                            className="flex items-center justify-between px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-neutral-800 hover:bg-neutral-50 hover:text-[#8B1218] transition-colors"
                           >
                             <span>{cat.name}</span>
                             {typeof cat._count?.products === "number" && (
@@ -145,7 +147,7 @@ export function Navbar() {
                         <div className="mt-1 border-t border-neutral-100 pt-1">
                           <Link
                             href="/categories"
-                            className="block px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#D71920] hover:bg-neutral-50"
+                            className="block px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#8B1218] hover:bg-neutral-50"
                           >
                             View All Categories →
                           </Link>
@@ -164,13 +166,13 @@ export function Navbar() {
                 className={cn(
                   "relative inline-flex items-center whitespace-nowrap py-1.5 text-[11.5px] xl:text-xs font-bold uppercase tracking-wider transition-colors",
                   active
-                    ? "text-[#D71920]"
-                    : "text-neutral-800 hover:text-[#D71920]"
+                    ? "text-[#8B1218]"
+                    : "text-neutral-800 hover:text-[#8B1218]"
                 )}
               >
                 {item.label}
                 {active && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D71920]" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#8B1218]" />
                 )}
               </Link>
             );
@@ -188,7 +190,7 @@ export function Navbar() {
 
           <Link
             href="/contact"
-            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#D71920] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#b31218] shrink-0"
+            className="hidden sm:inline-flex items-center justify-center rounded-none bg-[#8B1218] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#680C11] shrink-0"
           >
             Enquire Now
           </Link>
@@ -201,7 +203,7 @@ export function Navbar() {
               setMobileMenuOpen(false);
             }}
             aria-label="Toggle product search"
-            className="inline-flex md:hidden h-10 w-10 items-center justify-center border border-neutral-200 text-neutral-800 hover:border-[#D71920] hover:text-[#D71920] transition-colors"
+            className="inline-flex md:hidden h-10 w-10 items-center justify-center border border-neutral-200 text-neutral-800 hover:border-[#8B1218] hover:text-[#8B1218] transition-colors"
           >
             {mobileSearchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
           </button>
@@ -214,7 +216,7 @@ export function Navbar() {
               setMobileSearchOpen(false);
             }}
             aria-label="Toggle navigation menu"
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center border border-neutral-200 text-neutral-800 hover:border-[#D71920] hover:text-[#D71920] transition-colors"
+            className="inline-flex lg:hidden h-10 w-10 items-center justify-center border border-neutral-200 text-neutral-800 hover:border-[#8B1218] hover:text-[#8B1218] transition-colors"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -244,13 +246,65 @@ export function Navbar() {
           <ul className="flex flex-col divide-y divide-neutral-100">
             {NAV_LINKS.map((item) => {
               const active = isActive(item.href);
+
+              if (item.href === "/categories") {
+                return (
+                  <li key={item.href}>
+                    <button
+                      type="button"
+                      onClick={() => setMobileCategoriesOpen((prev) => !prev)}
+                      className={cn(
+                        "flex w-full items-center justify-between py-3 text-sm font-bold uppercase tracking-wider",
+                        active ? "text-[#8B1218]" : "text-neutral-800"
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={cn(
+                          "h-4 w-4 transition-transform",
+                          mobileCategoriesOpen && "rotate-180"
+                        )}
+                      />
+                    </button>
+
+                    {mobileCategoriesOpen && (
+                      <div className="mb-3 space-y-1 border-l-2 border-[#8B1218] bg-neutral-50 py-2 pl-3 pr-2">
+                        <Link
+                          href="/categories"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="block py-1.5 text-xs font-bold uppercase tracking-wider text-neutral-900 hover:text-[#8B1218]"
+                        >
+                          All Categories
+                        </Link>
+                        {categories.map((cat) => (
+                          <Link
+                            key={cat.id}
+                            href={`/products?category=${cat.slug}`}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="flex items-center justify-between py-1.5 text-xs font-medium text-neutral-700 hover:text-[#8B1218]"
+                          >
+                            <span>{cat.name}</span>
+                            {typeof cat._count?.products === "number" && (
+                              <span className="font-mono text-[11px] text-neutral-400">
+                                ({cat._count.products})
+                              </span>
+                            )}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </li>
+                );
+              }
+
               return (
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
                     className={cn(
                       "block py-3 text-sm font-bold uppercase tracking-wider",
-                      active ? "text-[#D71920]" : "text-neutral-800"
+                      active ? "text-[#8B1218]" : "text-neutral-800"
                     )}
                   >
                     {item.label}
@@ -264,12 +318,12 @@ export function Navbar() {
               href={COMPANY_INFO.phoneHref}
               className="inline-flex items-center justify-center gap-2 border border-neutral-300 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-neutral-800"
             >
-              <Phone className="h-3.5 w-3.5 text-[#D71920]" />
+              <Phone className="h-3.5 w-3.5 text-[#8B1218]" />
               {COMPANY_INFO.phone}
             </a>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center bg-[#D71920] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
+              className="inline-flex items-center justify-center bg-[#8B1218] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
             >
               Enquire Now
             </Link>

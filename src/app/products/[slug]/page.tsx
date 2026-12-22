@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
@@ -68,8 +69,23 @@ export default async function ProductDetailPage({
   }
 
   const relatedProducts = await getRelatedProducts(product.categoryId, product.id, 4);
+  const hdrs = await headers();
+  const host = hdrs.get("x-forwarded-host") || hdrs.get("host") || "localhost:3000";
+  const proto = hdrs.get("x-forwarded-proto") || (host.startsWith("localhost") ? "http" : "https");
+  const origin = `${proto}://${host}`;
+  const productUrl = `${origin}/products/${product.slug}`;
+  const imageUrl = product.image.startsWith("http")
+    ? product.image
+    : `${origin}${product.image}`;
+
   const whatsappEnquiryUrl = buildWhatsAppUrl(
-    buildProductEnquiryMessage(product.name, product.code)
+    buildProductEnquiryMessage(product.name, product.code, {
+      categoryName: product.category.name,
+      imageUrl,
+      productUrl,
+      specifications: product.specifications,
+      isAvailable: product.isAvailable,
+    })
   );
   const specEntries = Object.entries(product.specifications || {});
   const productJsonLd = {
@@ -97,17 +113,17 @@ export default async function ProductDetailPage({
       <div className="border-b border-neutral-200 bg-[#F6F7F8]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8 text-xs">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-neutral-500">
-            <Link href="/" className="hover:text-[#D71920] transition-colors">
+            <Link href="/" className="hover:text-[#8B1218] transition-colors">
               Home
             </Link>
             <span>/</span>
-            <Link href="/products" className="hover:text-[#D71920] transition-colors">
+            <Link href="/products" className="hover:text-[#8B1218] transition-colors">
               Products
             </Link>
             <span>/</span>
             <Link
               href={`/products?category=${product.category.slug}`}
-              className="hover:text-[#D71920] transition-colors"
+              className="hover:text-[#8B1218] transition-colors"
             >
               {product.category.name}
             </Link>
@@ -117,7 +133,7 @@ export default async function ProductDetailPage({
 
           <Link
             href="/products"
-            className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-neutral-700 hover:text-[#D71920] transition-colors"
+            className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-neutral-700 hover:text-[#8B1218] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Catalogue
           </Link>
@@ -156,7 +172,7 @@ export default async function ProductDetailPage({
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href={`/products?category=${product.category.slug}`}
-                  className="bg-[#D71920] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white"
+                  className="bg-[#8B1218] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white"
                 >
                   {product.category.name}
                 </Link>
@@ -200,7 +216,7 @@ export default async function ProductDetailPage({
                     href={whatsappEnquiryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 bg-[#D71920] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] transition-colors"
+                    className="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 bg-[#8B1218] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
                   >
                     <MessageSquare className="h-4 w-4" />
                     Enquire on WhatsApp
@@ -215,7 +231,7 @@ export default async function ProductDetailPage({
                     href={COMPANY_INFO.phoneHref}
                     className="inline-flex items-center justify-center gap-2 border border-neutral-300 bg-white px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-neutral-900 hover:border-neutral-900 transition-colors"
                   >
-                    <Phone className="h-4 w-4 text-[#D71920]" />
+                    <Phone className="h-4 w-4 text-[#8B1218]" />
                     Call
                   </a>
                 </div>
@@ -233,7 +249,7 @@ export default async function ProductDetailPage({
                         key={idx}
                         className="flex items-start gap-2.5 border border-neutral-100 bg-neutral-50/70 p-3 text-sm text-neutral-700"
                       >
-                        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#D71920]" />
+                        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#8B1218]" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -268,7 +284,7 @@ export default async function ProductDetailPage({
               {product.compatibility && (
                 <div className="mt-8 border-l-4 border-[#171717] bg-[#F6F7F8] p-4">
                   <div className="flex items-start gap-3">
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#D71920]" />
+                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#8B1218]" />
                     <div>
                       <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900">
                         Application &amp; Fitment Guidance
@@ -293,12 +309,12 @@ export default async function ProductDetailPage({
               </h2>
               <Link
                 href={`/products?category=${product.category.slug}`}
-                className="text-xs font-bold uppercase tracking-wider text-[#D71920] hover:underline"
+                className="text-xs font-bold uppercase tracking-wider text-[#8B1218] hover:underline"
               >
                 View All
               </Link>
             </div>
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
               {relatedProducts.map((rel) => (
                 <ProductCard key={rel.id} product={rel} />
               ))}

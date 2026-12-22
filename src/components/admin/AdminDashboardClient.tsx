@@ -19,18 +19,23 @@ import {
   AlertCircle,
   Search,
   Loader2,
+  Menu,
+  MessageSquare,
+  Phone,
+  Mail,
 } from "lucide-react";
 import { FlowGuardLogo } from "@/components/brand/FlowGuardLogo";
-import type { CategoryDTO, ProductDTO } from "@/types/catalogue";
+import type { CategoryDTO, EnquiryDTO, ProductDTO } from "@/types/catalogue";
 import { cn } from "@/lib/utils";
 
 interface AdminDashboardClientProps {
   username: string;
   initialProducts: ProductDTO[];
   initialCategories: CategoryDTO[];
+  initialEnquiries: EnquiryDTO[];
 }
 
-type AdminTab = "overview" | "products" | "categories";
+type AdminTab = "overview" | "products" | "categories" | "enquiries";
 
 interface SpecRow {
   key: string;
@@ -55,12 +60,17 @@ export function AdminDashboardClient({
   username,
   initialProducts,
   initialCategories,
+  initialEnquiries,
 }: AdminDashboardClientProps) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [products, setProducts] = useState<ProductDTO[]>(initialProducts);
   const [categories, setCategories] = useState<CategoryDTO[]>(initialCategories);
+  const [enquiries, setEnquiries] = useState<EnquiryDTO[]>(initialEnquiries);
+  const [enquiryStatusFilter, setEnquiryStatusFilter] = useState<string>("ALL");
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategoryFilter, setSelectedCategoryFilter] = useState("all");
   const [toast, setToast] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   // Product Form Modal State
@@ -89,9 +99,10 @@ export function AdminDashboardClient({
   };
 
   const refreshData = async () => {
-    const [prodRes, catRes] = await Promise.all([
+    const [prodRes, catRes, enqRes] = await Promise.all([
       fetch("/api/products"),
       fetch("/api/categories"),
+      fetch("/api/contact"),
     ]);
     if (prodRes.ok) {
       const pData = await prodRes.json();
@@ -100,6 +111,45 @@ export function AdminDashboardClient({
     if (catRes.ok) {
       const cData = await catRes.json();
       setCategories(cData.categories || []);
+    }
+    if (enqRes.ok) {
+      const eData = await enqRes.json();
+      setEnquiries(eData.enquiries || []);
+    }
+  };
+
+  const handleUpdateEnquiryStatus = async (id: string, status: string) => {
+    try {
+      const res = await fetch(`/api/enquiries/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      });
+      if (!res.ok) {
+        showToast("error", "Failed to update enquiry status");
+        return;
+      }
+      setEnquiries((prev) =>
+        prev.map((item) => (item.id === id ? { ...item, status } : item))
+      );
+      showToast("success", `Enquiry marked as ${status}.`);
+    } catch {
+      showToast("error", "Network error updating enquiry.");
+    }
+  };
+
+  const handleDeleteEnquiry = async (id: string) => {
+    if (!confirm("Delete this customer enquiry?")) return;
+    try {
+      const res = await fetch(`/api/enquiries/${id}`, { method: "DELETE" });
+      if (!res.ok) {
+        showToast("error", "Failed to delete enquiry");
+        return;
+      }
+      setEnquiries((prev) => prev.filter((item) => item.id !== id));
+      showToast("success", "Enquiry deleted.");
+    } catch {
+      showToast("error", "Network error deleting enquiry.");
     }
   };
 
@@ -111,14 +161,19 @@ export function AdminDashboardClient({
 
   const filteredProducts = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
-    if (!q) return products;
-    return products.filter(
-      (p) =>
+    return products.filter((p) => {
+      const matchesCategory =
+        selectedCategoryFilter === "all" || p.categoryId === selectedCategoryFilter;
+      if (!matchesCategory) return false;
+      if (!q) return true;
+      return (
         p.name.toLowerCase().includes(q) ||
         p.code.toLowerCase().includes(q) ||
-        p.category.name.toLowerCase().includes(q)
-    );
-  }, [products, searchTerm]);
+        p.category.name.toLowerCase().includes(q) ||
+        (p.compatibility?.toLowerCase().includes(q) ?? false)
+      );
+    });
+  }, [products, searchTerm, selectedCategoryFilter]);
 
   const openAddProduct = () => {
     setProductForm({
@@ -155,7 +210,10 @@ export function AdminDashboardClient({
     setProductModalOpen(true);
   };
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    target: "product" | "category" = "product"
+  ) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setIsUploadingImage(true);
@@ -171,8 +229,13 @@ export function AdminDashboardClient({
         showToast("error", data.error || "Image upload failed");
         return;
       }
-      setProductForm((prev) => ({ ...prev, image: data.url }));
-      showToast("success", "Product image uploaded successfully.");
+      if (target === "category") {
+        setCategoryForm((prev) => ({ ...prev, image: data.url }));
+        showToast("success", "Category image uploaded successfully.");
+      } else {
+        setProductForm((prev) => ({ ...prev, image: data.url }));
+        showToast("success", "Product image uploaded successfully.");
+      }
     } catch {
       showToast("error", "Error uploading image.");
     } finally {
@@ -341,72 +404,189 @@ export function AdminDashboardClient({
   const availableCount = products.filter((p) => p.isAvailable).length;
   const featuredCount = products.filter((p) => p.isFeatured).length;
 
-  return (
-    <div className="min-h-screen bg-[#F6F7F8] text-[#171717]">
-      {/* Top Admin Bar */}
-      <header className="sticky top-0 z-30 border-b border-neutral-800 bg-[#171717] text-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-4">
-            <FlowGuardLogo variant="dark" compact />
-            <span className="hidden sm:inline-block border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#BFC0C2]">
-              Admin Dashboard
-            </span>
-          </div>
+  const navItems = [
+    { id: "overview" as const, label: "Overview", icon: LayoutDashboard, count: null },
+    { id: "products" as const, label: "Products", icon: Package, count: products.length },
+    { id: "categories" as const, label: "Categories", icon: FolderTree, count: categories.length },
+    { id: "enquiries" as const, label: "Enquiries", icon: MessageSquare, count: enquiries.length },
+  ];
 
-          <div className="flex items-center gap-3">
-            <span className="hidden md:inline text-xs text-neutral-400">
-              Signed in as <strong className="text-white">{username}</strong>
-            </span>
+  const handleSelectTab = (tab: AdminTab) => {
+    setActiveTab(tab);
+    setSidebarOpen(false);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F6F7F8] text-[#171717] lg:flex">
+      {/* Mobile Sidebar Backdrop */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Left Sidebar */}
+      <aside
+        className={cn(
+          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-neutral-800 bg-[#171717] text-white transition-transform duration-200 lg:static lg:translate-x-0 lg:shrink-0",
+          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+        )}
+      >
+        <div className="flex h-16 items-center justify-between border-b border-neutral-800 px-5">
+          <FlowGuardLogo variant="dark" compact />
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(false)}
+            className="p-1 text-neutral-400 hover:text-white lg:hidden"
+            aria-label="Close sidebar"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div className="border-b border-neutral-800 px-5 py-3">
+          <span className="inline-block border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#BFC0C2]">
+            Admin Portal
+          </span>
+        </div>
+
+        {/* Navigation */}
+        <nav className="flex-1 space-y-1 px-3 py-4">
+          <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+            Management
+          </p>
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleSelectTab(item.id)}
+                className={cn(
+                  "flex w-full items-center justify-between px-3 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors",
+                  active
+                    ? "bg-[#8B1218] text-white"
+                    : "text-neutral-300 hover:bg-neutral-800/80 hover:text-white"
+                )}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{item.label}</span>
+                </span>
+                {item.count !== null && (
+                  <span
+                    className={cn(
+                      "px-2 py-0.5 font-mono text-[11px] font-bold",
+                      active ? "bg-black/25 text-white" : "bg-neutral-800 text-neutral-300"
+                    )}
+                  >
+                    {item.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+
+          <div className="pt-6">
+            <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+              Quick Actions
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSidebarOpen(false);
+                openAddProduct();
+              }}
+              className="flex w-full items-center gap-2.5 px-3 py-2.5 text-xs font-semibold text-neutral-300 hover:bg-neutral-800/80 hover:text-white transition-colors"
+            >
+              <Plus className="h-4 w-4 text-[#8B1218]" />
+              <span>Add New Product</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setSidebarOpen(false);
+                openAddCategory();
+              }}
+              className="flex w-full items-center gap-2.5 px-3 py-2.5 text-xs font-semibold text-neutral-300 hover:bg-neutral-800/80 hover:text-white transition-colors"
+            >
+              <Plus className="h-4 w-4 text-[#8B1218]" />
+              <span>Add New Category</span>
+            </button>
+          </div>
+        </nav>
+
+        {/* Sidebar Footer */}
+        <div className="border-t border-neutral-800 p-4 space-y-3">
+          <div className="flex items-center justify-between text-xs text-neutral-400">
+            <span>Signed in as</span>
+            <strong className="text-white">{username}</strong>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 border border-neutral-700 px-3 py-1.5 text-xs font-semibold text-neutral-200 hover:border-white hover:text-white transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 border border-neutral-700 px-2.5 py-2 text-[11px] font-semibold text-neutral-200 hover:border-white hover:text-white transition-colors"
             >
-              Public Site <ExternalLink className="h-3.5 w-3.5" />
+              Site <ExternalLink className="h-3 w-3" />
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 bg-[#D71920] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 bg-[#8B1218] px-2.5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
             >
-              <LogOut className="h-3.5 w-3.5" /> Sign Out
+              <LogOut className="h-3 w-3" /> Out
             </button>
           </div>
         </div>
+      </aside>
 
-        {/* Sub-Navigation Tabs */}
-        <div className="border-t border-neutral-800 bg-[#1f1f1f]">
-          <div className="mx-auto flex max-w-7xl gap-1 px-4 sm:px-6 lg:px-8">
-            {[
-              { id: "overview" as const, label: "Overview", icon: LayoutDashboard },
-              { id: "products" as const, label: `Products (${products.length})`, icon: Package },
-              { id: "categories" as const, label: `Categories (${categories.length})`, icon: FolderTree },
-            ].map((tab) => {
-              const Icon = tab.icon;
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={cn(
-                    "inline-flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-bold uppercase tracking-wider transition-colors",
-                    active
-                      ? "border-[#D71920] text-white"
-                      : "border-transparent text-neutral-400 hover:text-white"
-                  )}
-                >
-                  <Icon className="h-4 w-4" />
-                  {tab.label}
-                </button>
-              );
-            })}
+      {/* Main Content Area */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Mobile Top Bar */}
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-neutral-800 bg-[#171717] px-4 text-white lg:hidden">
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(true)}
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white"
+            aria-label="Open menu"
+          >
+            <Menu className="h-5 w-5" />
+            <span>Menu</span>
+          </button>
+          <FlowGuardLogo variant="dark" compact />
+          <Link
+            href="/"
+            target="_blank"
+            className="inline-flex items-center gap-1 border border-neutral-700 px-2.5 py-1 text-[11px] font-semibold text-neutral-200"
+          >
+            Site <ExternalLink className="h-3 w-3" />
+          </Link>
+        </header>
+
+        {/* Desktop Top Utility Bar */}
+        <div className="hidden lg:flex h-16 items-center justify-between border-b border-neutral-200 bg-white px-8">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-neutral-500">
+            <span>FlowGuard Admin</span>
+            <span>/</span>
+            <span className="text-[#8B1218]">{activeTab}</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              target="_blank"
+              className="inline-flex items-center gap-1.5 border border-neutral-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-neutral-700 hover:border-neutral-900 transition-colors"
+            >
+              View Public Site <ExternalLink className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
-      </header>
 
-      {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        {/* Main Content */}
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         {toast && (
           <div
             className={cn(
@@ -419,7 +599,7 @@ export function AdminDashboardClient({
             {toast.type === "success" ? (
               <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700" />
             ) : (
-              <AlertCircle className="h-5 w-5 shrink-0 text-[#D71920]" />
+              <AlertCircle className="h-5 w-5 shrink-0 text-[#8B1218]" />
             )}
             <span>{toast.text}</span>
           </div>
@@ -434,7 +614,7 @@ export function AdminDashboardClient({
                   FlowGuard Catalogue Overview
                 </h1>
                 <p className="mt-1 text-sm text-neutral-600">
-                  Manage automotive filter products, part numbers, images, and categories.
+                  Manage automotive &amp; water filter products, part numbers, images, and categories.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
@@ -448,7 +628,7 @@ export function AdminDashboardClient({
                 <button
                   type="button"
                   onClick={openAddProduct}
-                  className="inline-flex items-center gap-2 bg-[#D71920] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#8B1218] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
                 >
                   <Plus className="h-4 w-4" /> Add Product
                 </button>
@@ -478,7 +658,7 @@ export function AdminDashboardClient({
                 <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                   Featured on Home
                 </p>
-                <p className="mt-2 text-3xl font-black text-[#D71920]">{featuredCount}</p>
+                <p className="mt-2 text-3xl font-black text-[#8B1218]">{featuredCount}</p>
               </div>
             </div>
 
@@ -488,19 +668,27 @@ export function AdminDashboardClient({
                 <button
                   type="button"
                   onClick={() => setActiveTab("categories")}
-                  className="text-xs font-bold uppercase tracking-wider text-[#D71920] hover:underline"
+                  className="text-xs font-bold uppercase tracking-wider text-[#8B1218] hover:underline"
                 >
                   Manage Categories
                 </button>
               </div>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {categories.map((c) => (
-                  <div key={c.id} className="border border-neutral-200 bg-[#F6F7F8] p-4">
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategoryFilter(c.id);
+                      setActiveTab("products");
+                    }}
+                    className="border border-neutral-200 bg-[#F6F7F8] p-4 text-left transition-colors hover:border-[#8B1218]"
+                  >
                     <p className="font-bold text-neutral-900">{c.name}</p>
                     <p className="mt-1 font-mono text-xs text-neutral-500">
                       {c._count?.products ?? 0} product(s)
                     </p>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -510,21 +698,48 @@ export function AdminDashboardClient({
         {/* PRODUCTS TAB */}
         {activeTab === "products" && (
           <div className="space-y-6">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-              <div className="relative flex-1 sm:max-w-md">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
-                <input
-                  type="search"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Search products by name, code, or category..."
-                  className="h-10 w-full border border-neutral-300 bg-white pl-9 pr-3 text-sm focus:border-[#D71920] focus:outline-none"
-                />
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="relative flex-1 sm:max-w-sm">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+                  <input
+                    type="search"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    placeholder="Search name, FlowGuard code, or OEM..."
+                    className="h-10 w-full border border-neutral-300 bg-white pl-9 pr-3 text-sm focus:border-[#8B1218] focus:outline-none"
+                  />
+                </div>
+                <select
+                  value={selectedCategoryFilter}
+                  onChange={(e) => setSelectedCategoryFilter(e.target.value)}
+                  aria-label="Filter products by category"
+                  className="h-10 border border-neutral-300 bg-white px-3 text-sm font-medium text-neutral-800 focus:border-[#8B1218] focus:outline-none sm:w-56"
+                >
+                  <option value="all">All Categories ({products.length})</option>
+                  {categories.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.name} ({cat._count?.products ?? 0})
+                    </option>
+                  ))}
+                </select>
+                {(searchTerm || selectedCategoryFilter !== "all") && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchTerm("");
+                      setSelectedCategoryFilter("all");
+                    }}
+                    className="inline-flex h-10 items-center gap-1 border border-neutral-300 bg-white px-3 text-xs font-bold uppercase tracking-wider text-neutral-700 hover:border-[#8B1218] hover:text-[#8B1218]"
+                  >
+                    <X className="h-3.5 w-3.5" /> Reset
+                  </button>
+                )}
               </div>
               <button
                 type="button"
                 onClick={openAddProduct}
-                className="inline-flex items-center gap-2 bg-[#D71920] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] transition-colors"
+                className="inline-flex shrink-0 items-center justify-center gap-2 bg-[#8B1218] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
               >
                 <Plus className="h-4 w-4" /> Add Product
               </button>
@@ -563,7 +778,7 @@ export function AdminDashboardClient({
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs font-bold text-[#D71920]">
+                      <td className="px-4 py-3 font-mono text-xs font-bold text-[#8B1218]">
                         {product.code}
                       </td>
                       <td className="px-4 py-3 text-neutral-700">{product.category.name}</td>
@@ -585,7 +800,7 @@ export function AdminDashboardClient({
                         <span
                           className={cn(
                             "text-xs font-semibold",
-                            product.isFeatured ? "text-[#D71920]" : "text-neutral-400"
+                            product.isFeatured ? "text-[#8B1218]" : "text-neutral-400"
                           )}
                         >
                           {product.isFeatured ? "Featured" : "Standard"}
@@ -605,7 +820,7 @@ export function AdminDashboardClient({
                             type="button"
                             onClick={() => handleDeleteProduct(product)}
                             aria-label={`Delete ${product.name}`}
-                            className="inline-flex items-center gap-1 border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-[#D71920] hover:bg-red-50"
+                            className="inline-flex items-center gap-1 border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-[#8B1218] hover:bg-red-50"
                           >
                             <Trash2 className="h-3.5 w-3.5" /> Delete
                           </button>
@@ -627,7 +842,7 @@ export function AdminDashboardClient({
               <button
                 type="button"
                 onClick={openAddCategory}
-                className="inline-flex items-center gap-2 bg-[#D71920] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] transition-colors"
+                className="inline-flex items-center gap-2 bg-[#8B1218] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
               >
                 <Plus className="h-4 w-4" /> Add Category
               </button>
@@ -639,17 +854,39 @@ export function AdminDashboardClient({
                   key={cat.id}
                   className="flex flex-col justify-between border border-neutral-200 bg-white p-6"
                 >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-bold text-neutral-900">{cat.name}</h3>
-                      <span className="bg-neutral-100 px-2.5 py-1 font-mono text-xs font-bold text-neutral-700">
-                        {cat._count?.products ?? 0} Products
-                      </span>
+                  <div className="flex items-start gap-4">
+                    <div className="relative h-20 w-20 shrink-0 overflow-hidden border border-neutral-200 bg-[#F7F7F7]">
+                      {cat.image ? (
+                        <Image
+                          src={cat.image}
+                          alt={cat.name}
+                          fill
+                          sizes="80px"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center text-neutral-300">
+                          <FolderTree className="h-7 w-7" />
+                        </div>
+                      )}
                     </div>
-                    <p className="mt-1 font-mono text-xs text-neutral-400">/{cat.slug}</p>
-                    {cat.description && (
-                      <p className="mt-3 text-sm text-neutral-600">{cat.description}</p>
-                    )}
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="truncate text-lg font-bold text-neutral-900">
+                          {cat.name}
+                        </h3>
+                        <span className="shrink-0 bg-neutral-100 px-2.5 py-1 font-mono text-xs font-bold text-neutral-700">
+                          {cat._count?.products ?? 0} Products
+                        </span>
+                      </div>
+                      <p className="mt-1 font-mono text-xs text-neutral-400">/{cat.slug}</p>
+                      {cat.description && (
+                        <p className="mt-2 line-clamp-2 text-sm text-neutral-600">
+                          {cat.description}
+                        </p>
+                      )}
+                    </div>
                   </div>
 
                   <div className="mt-5 flex items-center gap-2 border-t border-neutral-100 pt-4">
@@ -663,7 +900,7 @@ export function AdminDashboardClient({
                     <button
                       type="button"
                       onClick={() => handleDeleteCategory(cat)}
-                      className="inline-flex items-center gap-1.5 border border-red-200 px-3 py-1.5 text-xs font-semibold text-[#D71920] hover:bg-red-50"
+                      className="inline-flex items-center gap-1.5 border border-red-200 px-3 py-1.5 text-xs font-semibold text-[#8B1218] hover:bg-red-50"
                     >
                       <Trash2 className="h-3.5 w-3.5" /> Delete
                     </button>
@@ -673,7 +910,141 @@ export function AdminDashboardClient({
             </div>
           </div>
         )}
-      </main>
+
+        {/* ENQUIRIES TAB */}
+        {activeTab === "enquiries" && (
+          <div className="space-y-6">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div>
+                <h2 className="text-xl font-black text-neutral-900">Customer Enquiries</h2>
+                <p className="mt-1 text-sm text-neutral-600">
+                  Trade &amp; product enquiries submitted through the website contact form.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {["ALL", "NEW", "CONTACTED", "CLOSED"].map((status) => (
+                  <button
+                    key={status}
+                    type="button"
+                    onClick={() => setEnquiryStatusFilter(status)}
+                    className={cn(
+                      "border px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors",
+                      enquiryStatusFilter === status
+                        ? "border-[#8B1218] bg-[#8B1218] text-white"
+                        : "border-neutral-300 bg-white text-neutral-700 hover:border-neutral-900"
+                    )}
+                  >
+                    {status}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {(() => {
+              const visibleEnquiries =
+                enquiryStatusFilter === "ALL"
+                  ? enquiries
+                  : enquiries.filter((e) => e.status === enquiryStatusFilter);
+
+              if (visibleEnquiries.length === 0) {
+                return (
+                  <div className="border border-dashed border-neutral-300 bg-white p-12 text-center">
+                    <MessageSquare className="mx-auto h-10 w-10 text-neutral-300" />
+                    <p className="mt-3 text-sm font-medium text-neutral-600">
+                      No enquiries found{enquiryStatusFilter !== "ALL" ? ` with status ${enquiryStatusFilter}` : ""}.
+                    </p>
+                  </div>
+                );
+              }
+
+              return (
+                <div className="space-y-4">
+                  {visibleEnquiries.map((enq) => (
+                    <div
+                      key={enq.id}
+                      className="border border-neutral-200 bg-white p-5 sm:p-6"
+                    >
+                      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <h3 className="text-base font-bold text-neutral-900">
+                              {enq.name}
+                            </h3>
+                            {enq.company && (
+                              <span className="text-xs font-medium text-neutral-500">
+                                — {enq.company}
+                              </span>
+                            )}
+                            {enq.productCode && (
+                              <span className="bg-[#171717] px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+                                {enq.productCode}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-neutral-600">
+                            <a
+                              href={`tel:${enq.phone}`}
+                              className="inline-flex items-center gap-1 font-semibold text-[#8B1218] hover:underline"
+                            >
+                              <Phone className="h-3.5 w-3.5" />
+                              {enq.phone}
+                            </a>
+                            {enq.email && (
+                              <a
+                                href={`mailto:${enq.email}`}
+                                className="inline-flex items-center gap-1 hover:text-neutral-900 hover:underline"
+                              >
+                                <Mail className="h-3.5 w-3.5" />
+                                {enq.email}
+                              </a>
+                            )}
+                            <span className="font-mono text-[11px] text-neutral-400">
+                              {new Date(enq.createdAt).toLocaleString()}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <select
+                            value={enq.status}
+                            onChange={(e) => handleUpdateEnquiryStatus(enq.id, e.target.value)}
+                            aria-label="Enquiry status"
+                            className={cn(
+                              "h-8 border px-2.5 text-xs font-bold uppercase tracking-wider focus:outline-none",
+                              enq.status === "NEW"
+                                ? "border-amber-300 bg-amber-50 text-amber-800"
+                                : enq.status === "CONTACTED"
+                                ? "border-blue-300 bg-blue-50 text-blue-800"
+                                : "border-emerald-300 bg-emerald-50 text-emerald-800"
+                            )}
+                          >
+                            <option value="NEW">NEW</option>
+                            <option value="CONTACTED">CONTACTED</option>
+                            <option value="CLOSED">CLOSED</option>
+                          </select>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteEnquiry(enq.id)}
+                            className="inline-flex h-8 items-center gap-1 border border-red-200 px-2.5 text-xs font-semibold text-[#8B1218] hover:bg-red-50"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" /> Delete
+                          </button>
+                        </div>
+                      </div>
+
+                      <p className="mt-4 border-t border-neutral-100 pt-3 text-sm leading-relaxed text-neutral-700 whitespace-pre-line">
+                        {enq.message}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              );
+            })()}
+          </div>
+        )}
+        </main>
+      </div>
 
       {/* PRODUCT ADD / EDIT MODAL */}
       {productModalOpen && (
@@ -706,7 +1077,7 @@ export function AdminDashboardClient({
                       setProductForm((prev) => ({ ...prev, name: e.target.value }))
                     }
                     placeholder="e.g. FG Air Filter"
-                    className="mt-1 h-10 w-full border border-neutral-300 px-3 text-sm focus:border-[#D71920] focus:outline-none"
+                    className="mt-1 h-10 w-full border border-neutral-300 px-3 text-sm focus:border-[#8B1218] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -724,7 +1095,7 @@ export function AdminDashboardClient({
                       }))
                     }
                     placeholder="e.g. FG-AF-001"
-                    className="mt-1 h-10 w-full border border-neutral-300 px-3 font-mono text-sm focus:border-[#D71920] focus:outline-none"
+                    className="mt-1 h-10 w-full border border-neutral-300 px-3 font-mono text-sm focus:border-[#8B1218] focus:outline-none"
                   />
                 </div>
               </div>
@@ -740,7 +1111,7 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setProductForm((prev) => ({ ...prev, categoryId: e.target.value }))
                     }
-                    className="mt-1 h-10 w-full border border-neutral-300 bg-white px-3 text-sm focus:border-[#D71920] focus:outline-none"
+                    className="mt-1 h-10 w-full border border-neutral-300 bg-white px-3 text-sm focus:border-[#8B1218] focus:outline-none"
                   >
                     <option value="">Select category...</option>
                     {categories.map((cat) => (
@@ -763,9 +1134,9 @@ export function AdminDashboardClient({
                       onChange={(e) =>
                         setProductForm((prev) => ({ ...prev, image: e.target.value }))
                       }
-                      className="h-10 flex-1 border border-neutral-300 px-3 text-xs focus:border-[#D71920] focus:outline-none"
+                      className="h-10 flex-1 border border-neutral-300 px-3 text-xs focus:border-[#8B1218] focus:outline-none"
                     />
-                    <label className="inline-flex h-10 cursor-pointer items-center gap-1.5 border border-neutral-300 bg-neutral-50 px-3 text-xs font-bold uppercase tracking-wider text-neutral-700 hover:border-[#D71920]">
+                    <label className="inline-flex h-10 cursor-pointer items-center gap-1.5 border border-neutral-300 bg-neutral-50 px-3 text-xs font-bold uppercase tracking-wider text-neutral-700 hover:border-[#8B1218]">
                       {isUploadingImage ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
                       ) : (
@@ -780,6 +1151,22 @@ export function AdminDashboardClient({
                       />
                     </label>
                   </div>
+                  {productForm.image && (
+                    <div className="mt-2 flex items-center gap-3 border border-neutral-200 bg-[#F7F7F7] p-2">
+                      <div className="relative h-12 w-12 shrink-0 overflow-hidden border border-neutral-200 bg-white">
+                        <Image
+                          src={productForm.image}
+                          alt="Product preview"
+                          fill
+                          sizes="48px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <span className="truncate font-mono text-[11px] text-neutral-600">
+                        {productForm.image}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -797,7 +1184,7 @@ export function AdminDashboardClient({
                       shortDescription: e.target.value,
                     }))
                   }
-                  className="mt-1 h-10 w-full border border-neutral-300 px-3 text-sm focus:border-[#D71920] focus:outline-none"
+                  className="mt-1 h-10 w-full border border-neutral-300 px-3 text-sm focus:border-[#8B1218] focus:outline-none"
                 />
               </div>
 
@@ -815,7 +1202,7 @@ export function AdminDashboardClient({
                       detailedDescription: e.target.value,
                     }))
                   }
-                  className="mt-1 w-full border border-neutral-300 p-3 text-sm focus:border-[#D71920] focus:outline-none"
+                  className="mt-1 w-full border border-neutral-300 p-3 text-sm focus:border-[#8B1218] focus:outline-none"
                 />
               </div>
 
@@ -830,7 +1217,7 @@ export function AdminDashboardClient({
                     setProductForm((prev) => ({ ...prev, featuresText: e.target.value }))
                   }
                   placeholder="Uniformly pleated media&#10;Durable polyurethane seal"
-                  className="mt-1 w-full border border-neutral-300 p-3 text-sm focus:border-[#D71920] focus:outline-none"
+                  className="mt-1 w-full border border-neutral-300 p-3 text-sm focus:border-[#8B1218] focus:outline-none"
                 />
               </div>
 
@@ -845,7 +1232,7 @@ export function AdminDashboardClient({
                     onClick={() =>
                       setSpecRows((prev) => [...prev, { key: "", value: "" }])
                     }
-                    className="text-xs font-bold text-[#D71920] hover:underline"
+                    className="text-xs font-bold text-[#8B1218] hover:underline"
                   >
                     + Add Spec Row
                   </button>
@@ -862,7 +1249,7 @@ export function AdminDashboardClient({
                           next[index].key = e.target.value;
                           setSpecRows(next);
                         }}
-                        className="h-9 w-2/5 border border-neutral-300 px-2.5 text-xs focus:border-[#D71920] focus:outline-none"
+                        className="h-9 w-2/5 border border-neutral-300 px-2.5 text-xs focus:border-[#8B1218] focus:outline-none"
                       />
                       <input
                         type="text"
@@ -873,14 +1260,14 @@ export function AdminDashboardClient({
                           next[index].value = e.target.value;
                           setSpecRows(next);
                         }}
-                        className="h-9 flex-1 border border-neutral-300 px-2.5 text-xs focus:border-[#D71920] focus:outline-none"
+                        className="h-9 flex-1 border border-neutral-300 px-2.5 text-xs focus:border-[#8B1218] focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() =>
                           setSpecRows((prev) => prev.filter((_, i) => i !== index))
                         }
-                        className="px-2 text-neutral-400 hover:text-[#D71920]"
+                        className="px-2 text-neutral-400 hover:text-[#8B1218]"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -902,7 +1289,7 @@ export function AdminDashboardClient({
                       compatibility: e.target.value,
                     }))
                   }
-                  className="mt-1 h-10 w-full border border-neutral-300 px-3 text-sm focus:border-[#D71920] focus:outline-none"
+                  className="mt-1 h-10 w-full border border-neutral-300 px-3 text-sm focus:border-[#8B1218] focus:outline-none"
                 />
               </div>
 
@@ -917,7 +1304,7 @@ export function AdminDashboardClient({
                         isAvailable: e.target.checked,
                       }))
                     }
-                    className="h-4 w-4 accent-[#D71920]"
+                    className="h-4 w-4 accent-[#8B1218]"
                   />
                   Available (In Stock)
                 </label>
@@ -932,7 +1319,7 @@ export function AdminDashboardClient({
                         isFeatured: e.target.checked,
                       }))
                     }
-                    className="h-4 w-4 accent-[#D71920]"
+                    className="h-4 w-4 accent-[#8B1218]"
                   />
                   Featured on Homepage
                 </label>
@@ -949,7 +1336,7 @@ export function AdminDashboardClient({
                 <button
                   type="submit"
                   disabled={isSavingProduct}
-                  className="inline-flex items-center gap-2 bg-[#D71920] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 bg-[#8B1218] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] disabled:opacity-60"
                 >
                   {isSavingProduct ? "Saving..." : productForm.id ? "Update Product" : "Create Product"}
                 </button>
@@ -989,7 +1376,7 @@ export function AdminDashboardClient({
                     setCategoryForm((prev) => ({ ...prev, name: e.target.value }))
                   }
                   placeholder="e.g. Hydraulic Filters"
-                  className="mt-1 h-10 w-full border border-neutral-300 px-3 text-sm focus:border-[#D71920] focus:outline-none"
+                  className="mt-1 h-10 w-full border border-neutral-300 px-3 text-sm focus:border-[#8B1218] focus:outline-none"
                 />
               </div>
 
@@ -1003,22 +1390,55 @@ export function AdminDashboardClient({
                   onChange={(e) =>
                     setCategoryForm((prev) => ({ ...prev, description: e.target.value }))
                   }
-                  className="mt-1 w-full border border-neutral-300 p-3 text-sm focus:border-[#D71920] focus:outline-none"
+                  className="mt-1 w-full border border-neutral-300 p-3 text-sm focus:border-[#8B1218] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-neutral-700">
-                  Category Image Path
+                  Category Image
                 </label>
-                <input
-                  type="text"
-                  value={categoryForm.image}
-                  onChange={(e) =>
-                    setCategoryForm((prev) => ({ ...prev, image: e.target.value }))
-                  }
-                  className="mt-1 h-10 w-full border border-neutral-300 px-3 text-xs focus:border-[#D71920] focus:outline-none"
-                />
+                <div className="mt-1 flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={categoryForm.image}
+                    onChange={(e) =>
+                      setCategoryForm((prev) => ({ ...prev, image: e.target.value }))
+                    }
+                    placeholder="/images/..."
+                    className="h-10 flex-1 border border-neutral-300 px-3 text-xs focus:border-[#8B1218] focus:outline-none"
+                  />
+                  <label className="inline-flex h-10 cursor-pointer items-center gap-1.5 border border-neutral-300 bg-neutral-50 px-3 text-xs font-bold uppercase tracking-wider text-neutral-700 hover:border-[#8B1218]">
+                    {isUploadingImage ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Upload className="h-4 w-4" />
+                    )}
+                    Upload
+                    <input
+                      type="file"
+                      accept=".jpg,.jpeg,.png,.webp"
+                      onChange={(e) => handleImageUpload(e, "category")}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+                {categoryForm.image && (
+                  <div className="mt-2.5 flex items-center gap-3 border border-neutral-200 bg-[#F7F7F7] p-2">
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden border border-neutral-200 bg-white">
+                      <Image
+                        src={categoryForm.image}
+                        alt="Category preview"
+                        fill
+                        sizes="56px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <span className="truncate font-mono text-[11px] text-neutral-600">
+                      {categoryForm.image}
+                    </span>
+                  </div>
+                )}
               </div>
 
               <div className="flex justify-end gap-3 border-t border-neutral-200 pt-4">
@@ -1032,7 +1452,7 @@ export function AdminDashboardClient({
                 <button
                   type="submit"
                   disabled={isSavingCategory}
-                  className="bg-[#D71920] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] disabled:opacity-60"
+                  className="bg-[#8B1218] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] disabled:opacity-60"
                 >
                   {isSavingCategory ? "Saving..." : categoryForm.id ? "Update Category" : "Create Category"}
                 </button>

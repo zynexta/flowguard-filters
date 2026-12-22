@@ -17,7 +17,7 @@ export function PageHeader({
   imageAlt,
 }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden bg-[#171717] border-b-4 border-[#D71920] py-12 sm:py-14 text-white">
+    <section className="relative overflow-hidden bg-[#171717] border-b-4 border-[#8B1218] py-12 sm:py-14 text-white">
       {/* Right-aligned product studio visual */}
       <Image
         src={imageSrc}
@@ -32,8 +32,8 @@ export function PageHeader({
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center border-l-4 border-[#D71920] pl-3">
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#D71920]">
+          <div className="inline-flex items-center border-l-4 border-[#8B1218] pl-3">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#8B1218]">
               {eyebrow}
             </span>
           </div>

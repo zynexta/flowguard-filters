@@ -10,7 +10,7 @@ export function Footer() {
   );
 
   return (
-    <footer className="bg-carbon-hex text-white border-t-4 border-[#D71920]">
+    <footer className="bg-carbon-diagonal text-white border-t-4 border-[#8B1218]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
@@ -20,7 +20,7 @@ export function Footer() {
               Precision automotive filtration solutions engineered for dependable engine protection and clean performance.
             </p>
             <div className="mt-5 inline-flex items-center gap-2 border border-neutral-700 bg-neutral-900/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#BFC0C2]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#D71920]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#8B1218]" />
               Heavy Duty Performance
             </div>
           </div>
@@ -52,7 +52,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/admin" className="text-neutral-400 hover:text-[#D71920] transition-colors">
+                <Link href="/admin" className="text-neutral-400 hover:text-[#8B1218] transition-colors">
                   Admin Portal
                 </Link>
               </li>
@@ -107,24 +107,24 @@ export function Footer() {
             </h3>
             <div className="mt-4 space-y-3 text-sm text-neutral-300">
               <div className="flex items-start gap-2.5">
-                <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D71920]" />
+                <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8B1218]" />
                 <div>
                   <p className="font-semibold text-white">{COMPANY_INFO.legalName}</p>
                   <p className="text-neutral-400">Building: {COMPANY_INFO.building}</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D71920]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8B1218]" />
                 <div>
                   <p>{COMPANY_INFO.location}</p>
                   <p className="text-neutral-400">Plot Number: {COMPANY_INFO.plotNumber}</p>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#D71920]" />
+                <Phone className="h-4 w-4 shrink-0 text-[#8B1218]" />
                 <a
                   href={COMPANY_INFO.phoneHref}
-                  className="font-semibold text-white hover:text-[#D71920] transition-colors"
+                  className="font-semibold text-white hover:text-[#8B1218] transition-colors"
                 >
                   {COMPANY_INFO.phone}
                 </a>
@@ -133,7 +133,7 @@ export function Footer() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1.5 bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] transition-colors"
+                className="mt-2 inline-flex items-center gap-1.5 bg-[#8B1218] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
               >
                 WhatsApp Enquiry <ArrowUpRight className="h-3.5 w-3.5" />
               </a>

@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { CategoryDTO, ProductDTO } from "@/types/catalogue";
+import type { CategoryDTO, EnquiryDTO, ProductDTO } from "@/types/catalogue";
 
 function mapProduct(row: {
   id: string;
@@ -42,7 +42,7 @@ export async function getCategories(): Promise<CategoryDTO[]> {
   return categories;
 }
 
-export async function getFeaturedProducts(limit = 4): Promise<ProductDTO[]> {
+export async function getFeaturedProducts(limit?: number): Promise<ProductDTO[]> {
   const products = await prisma.product.findMany({
     where: { isFeatured: true, isAvailable: true },
     include: {
@@ -50,24 +50,11 @@ export async function getFeaturedProducts(limit = 4): Promise<ProductDTO[]> {
         select: { id: true, name: true, slug: true },
       },
     },
-    orderBy: { code: "asc" },
+    orderBy: [{ updatedAt: "desc" }, { code: "asc" }],
   });
 
-  // Prioritize one featured product per distinct category so the row shows 4 distinct filter types
-  const seenCategories = new Set<string>();
-  const diverse: typeof products = [];
-  const rest: typeof products = [];
-
-  for (const prod of products) {
-    if (!seenCategories.has(prod.categoryId)) {
-      seenCategories.add(prod.categoryId);
-      diverse.push(prod);
-    } else {
-      rest.push(prod);
-    }
-  }
-
-  return [...diverse, ...rest].slice(0, limit).map(mapProduct);
+  const mapped = products.map(mapProduct);
+  return typeof limit === "number" ? mapped.slice(0, limit) : mapped;
 }
 
 export async function getProducts(options?: {
@@ -85,6 +72,8 @@ export async function getProducts(options?: {
               { name: { contains: q, mode: "insensitive" } },
               { code: { contains: q, mode: "insensitive" } },
               { shortDescription: { contains: q, mode: "insensitive" } },
+              { detailedDescription: { contains: q, mode: "insensitive" } },
+              { compatibility: { contains: q, mode: "insensitive" } },
               { category: { name: { contains: q, mode: "insensitive" } } },
             ],
           }
@@ -147,4 +136,15 @@ export async function getRelatedProducts(
   });
 
   return products.map(mapProduct);
+}
+
+export async function getEnquiries(): Promise<EnquiryDTO[]> {
+  const rows = await prisma.enquiry.findMany({
+    orderBy: { createdAt: "desc" },
+  });
+  return rows.map((row) => ({
+    ...row,
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+  }));
 }

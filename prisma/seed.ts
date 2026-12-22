@@ -2,6 +2,7 @@ import "dotenv/config";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
+import { EXCEL_CATALOGUE_ROWS, type ExcelCatalogueRow } from "./excel-catalogue";
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -38,7 +39,89 @@ const CATEGORIES = [
       "Particulate and activated-carbon cabin air filters supporting cleaner interior airflow and HVAC efficiency.",
     image: "/images/product-cabin-filter.jpg",
   },
+  {
+    name: "Inline Water Filter Cartridges",
+    slug: "inline-water-filter-cartridges",
+    description:
+      "Sediment, CTO carbon block, GAC, string-wound, pleated, and inline RO water filter cartridges for residential and commercial filtration.",
+    image: "/images/water-filters/wf-t33-inline.jpg",
+  },
+  {
+    name: "Coolant Filters",
+    slug: "coolant-filters",
+    description:
+      "Heavy-duty spin-on coolant filtration cartridges engineered to protect cooling systems and prevent scale and corrosion.",
+    image: "/images/product-coolant-filter.jpg",
+  },
 ];
+
+function slugifyCode(input: string): string {
+  return input
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+function buildExcelProduct(
+  row: ExcelCatalogueRow,
+  categoryMap: Record<string, string>
+) {
+  const code = row.code.trim().toUpperCase();
+  const oemText = row.oems.join(" / ");
+
+  let categorySlug = "oil-filters";
+  let filterType = "Engine Oil Filter";
+  let image = "/images/product-oil-filter.jpg";
+
+  if (code.startsWith("FGFS")) {
+    categorySlug = "fuel-filters";
+    filterType = "Fuel Water Separator";
+    image = "/images/product-fuel-filter.jpg";
+  } else if (code.startsWith("FGF")) {
+    categorySlug = "fuel-filters";
+    filterType = "Fuel Filter";
+    image = "/images/product-fuel-filter.jpg";
+  } else if (code.startsWith("FGAD")) {
+    categorySlug = "air-filters";
+    filterType = "Air Dryer Cartridge";
+    image = "/images/product-air-filter.jpg";
+  } else if (code.startsWith("FGA")) {
+    categorySlug = "air-filters";
+    filterType = "Air Filter";
+    image = "/images/product-air-filter.jpg";
+  } else if (code.startsWith("FGW")) {
+    categorySlug = "coolant-filters";
+    filterType = "Coolant Filter";
+    image = "/images/product-coolant-filter.jpg";
+  }
+
+  return {
+    name: `FlowGuard ${filterType} ${code}`,
+    slug: slugifyCode(`${code}-${filterType}`),
+    code,
+    categoryId: categoryMap[categorySlug],
+    image,
+    shortDescription: `${filterType} (${code}) — Cross-reference for Fleetguard ${row.fleetguard} and OEM ${oemText}.`,
+    detailedDescription: `FlowGuard ${filterType} (${code}) engineered as a direct-fit heavy-duty replacement for Fleetguard ${row.fleetguard} and OEM part number(s) ${oemText}. Built for reliable contaminant retention and sustained commercial fleet performance.`,
+    features: [
+      `Direct cross-reference for Fleetguard ${row.fleetguard}`,
+      `OEM equivalent: ${oemText}`,
+      "High-efficiency filtration media for commercial & heavy-duty fleets",
+      "Precision sealing gasket for leak-free installation",
+    ],
+    specifications: {
+      "FlowGuard No.": code,
+      "Fleetguard Ref.": row.fleetguard,
+      "OEM No.": oemText,
+      "Filter Type": filterType,
+      "Packaging Unit": "1 PCS",
+    },
+    compatibility: `Direct replacement for Fleetguard ${row.fleetguard} and OEM ${oemText}.`,
+    isAvailable: true,
+    isFeatured: false,
+  };
+}
 
 async function main() {
   console.log("Seeding FlowGuard Filters database...");
@@ -339,9 +422,690 @@ async function main() {
       isAvailable: true,
       isFeatured: false,
     },
+    // Inline Water Filter Cartridges (25 SKUs)
+    {
+      name: "T33 Inline Water Filter Cartridge",
+      slug: "fg-wf-001-t33-inline-water-filter-cartridge",
+      code: "FG-WF-001",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-t33-inline.jpg",
+      shortDescription:
+        "Compact T33 inline post-carbon water filter cartridge engineered for RO systems, water dispensers, and under-sink purifiers.",
+      detailedDescription:
+        "The FlowGuard T33 Inline Water Filter Cartridge (FG-WF-001) uses high-grade coconut-shell granular activated carbon to polish taste, reduce chlorine, and remove residual odors in drinking water systems.",
+      features: [
+        "High-iodine coconut-shell activated carbon media",
+        "Improves drinking water taste and reduces chlorine odor",
+        "Leak-proof ultrasonically welded inline housing",
+        "Compatible with standard 1/4-inch RO and dispenser tubing",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-001",
+        "Model Type": "T33 Inline Cartridge",
+        "Filter Media": "Granular Activated Carbon",
+        "Application": "RO Systems & Water Coolers",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard reverse osmosis (RO) systems, water dispensers, and refrigerator lines.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "PP Big Blue Filter Cartridge",
+      slug: "fg-wf-002-pp-big-blue-filter-cartridge",
+      code: "FG-WF-002",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-pp-sediment.jpg",
+      shortDescription:
+        "High-flow Big Blue melt-blown polypropylene sediment cartridge for heavy-duty whole-house and commercial pre-filtration.",
+      detailedDescription:
+        "Engineered for high-capacity sediment removal, the FG-WF-002 PP Big Blue Filter Cartridge captures sand, silt, rust, and suspended particles across a graded-density polypropylene matrix.",
+      features: [
+        "Graded-density melt-blown polypropylene construction",
+        "High dirt-holding capacity with low pressure drop",
+        "100% pure polypropylene — no binders or surfactants",
+        "Fits standard Big Blue 4.5-inch diameter housings",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-002",
+        "Housing Standard": "Big Blue (4.5\" OD)",
+        "Filter Media": "Melt-Blown Polypropylene (PP)",
+        "Application": "Whole-House & Commercial Pre-Filtration",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard Big Blue 4.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "PP Big Blue Filter Cartridge",
+      slug: "fg-wf-003-pp-big-blue-filter-cartridge",
+      code: "FG-WF-003",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-pp-sediment.jpg",
+      shortDescription:
+        "Heavy-duty Big Blue spun polypropylene sediment cartridge designed for high-volume residential and industrial water lines.",
+      detailedDescription:
+        "The FlowGuard FG-WF-003 PP Big Blue Filter Cartridge delivers multi-layer depth filtration to protect downstream pumps, membranes, and plumbing fixtures from fine sediment buildup.",
+      features: [
+        "Multi-layer depth filtration for extended service life",
+        "Chemical-resistant pure polypropylene media",
+        "Consistent flow rate under high-demand operation",
+        "Fits standard Big Blue 4.5-inch housings",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-003",
+        "Housing Standard": "Big Blue (4.5\" OD)",
+        "Filter Media": "Spun Polypropylene (PP)",
+        "Application": "Mainline & Commercial Filtration",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard Big Blue 4.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "10-inch PP Filter Cartridge",
+      slug: "fg-wf-004-10-inch-pp-filter-cartridge",
+      code: "FG-WF-004",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-pp-sediment.jpg",
+      shortDescription:
+        "Standard 10-inch spun polypropylene sediment filter cartridge for first-stage RO and under-sink filtration.",
+      detailedDescription:
+        "The FG-WF-004 10-inch PP Filter Cartridge provides reliable first-stage mechanical filtration, trapping rust, sand, dirt, and coarse particulates before carbon and membrane stages.",
+      features: [
+        "Standard 10-inch × 2.5-inch universal fit",
+        "Thermally bonded polypropylene fibers prevent media migration",
+        "Protects carbon blocks and RO membranes from fouling",
+        "Ideal for domestic and light commercial purifiers",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-004",
+        "Length": "10 inch",
+        "Filter Media": "Spun Polypropylene (PP)",
+        "Application": "Stage-1 Sediment Filtration",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "All standard 10-inch × 2.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "10-inch PP Filter Cartridge",
+      slug: "fg-wf-005-10-inch-pp-filter-cartridge",
+      code: "FG-WF-005",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-pp-sediment.jpg",
+      shortDescription:
+        "10-inch fine-grade polypropylene sediment cartridge engineered for suspended solids removal in drinking water systems.",
+      detailedDescription:
+        "Built for consistent sediment capture, the FG-WF-005 10-inch PP Filter Cartridge uses high-purity polypropylene microfibers to trap fine particulate matter while maintaining steady water pressure.",
+      features: [
+        "High-purity melt-blown PP microfiber structure",
+        "Low initial pressure drop for steady flow",
+        "Fits standard 10-inch under-sink and RO housings",
+        "Reliable protection against sand, silt, and scale",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-005",
+        "Length": "10 inch",
+        "Filter Media": "Spun Polypropylene (PP)",
+        "Application": "Under-Sink & RO Pre-Filtration",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard 10-inch × 2.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "20-inch PP Filter Cartridge",
+      slug: "fg-wf-006-20-inch-pp-filter-cartridge",
+      code: "FG-WF-006",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-pp-sediment.jpg",
+      shortDescription:
+        "Extended 20-inch polypropylene sediment filter cartridge for high-capacity commercial RO and building water supply lines.",
+      detailedDescription:
+        "The FlowGuard FG-WF-006 20-inch PP Filter Cartridge doubles filtration surface area compared to 10-inch elements, offering longer replacement intervals for commercial kitchens, villas, and RO plants.",
+      features: [
+        "Extended 20-inch length for high sediment capacity",
+        "Graded pore density maximizes cartridge lifespan",
+        "Zero-binder pure polypropylene construction",
+        "Suitable for commercial RO skids and booster systems",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-006",
+        "Length": "20 inch",
+        "Filter Media": "Spun Polypropylene (PP)",
+        "Application": "Commercial RO & High-Flow Lines",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard 20-inch × 2.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "CTO Big Blue Carbon Block Filter Cartridge",
+      slug: "fg-wf-007-cto-big-blue-carbon-block-filter-cartridge",
+      code: "FG-WF-007",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-cto-carbon.jpg",
+      shortDescription:
+        "High-capacity CTO Big Blue extruded carbon block cartridge for chlorine, taste, odor, and VOC reduction.",
+      detailedDescription:
+        "The FG-WF-007 CTO Big Blue Carbon Block Filter Cartridge combines fine sediment filtration with high-adsorption extruded activated carbon, wrapped in a protective outer mesh for whole-building water treatment.",
+      features: [
+        "High-density extruded activated carbon block",
+        "Effective chlorine, taste, odor, and organic reduction",
+        "Outer protective mesh prevents carbon fines release",
+        "Fits standard Big Blue 4.5-inch housings",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-007",
+        "Housing Standard": "Big Blue (4.5\" OD)",
+        "Filter Media": "Extruded CTO Carbon Block",
+        "Application": "Whole-House Chlorine & Odor Removal",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard Big Blue 4.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "CTO Big Blue Carbon Block Filter Cartridge",
+      slug: "fg-wf-008-cto-big-blue-carbon-block-filter-cartridge",
+      code: "FG-WF-008",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-cto-carbon.jpg",
+      shortDescription:
+        "20-inch Big Blue CTO activated carbon block cartridge for high-flow commercial and villa mainline purification.",
+      detailedDescription:
+        "Designed for demanding high-flow installations, the FG-WF-008 CTO Big Blue Carbon Block Filter Cartridge delivers sustained chlorine and chemical reduction without restricting mainline water pressure.",
+      features: [
+        "Extended Big Blue carbon block for high flow rates",
+        "Uniform pore structure prevents channeling",
+        "Molded end-cap gaskets ensure bypass-free sealing",
+        "Ideal for villas, restaurants, and commercial plants",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-008",
+        "Housing Standard": "Big Blue (4.5\" OD)",
+        "Filter Media": "Extruded CTO Carbon Block",
+        "Application": "High-Flow Commercial Filtration",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard Big Blue 20-inch × 4.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "10-inch CTO Carbon Block Filter Cartridge",
+      slug: "fg-wf-009-10-inch-cto-carbon-block-filter-cartridge",
+      code: "FG-WF-009",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-cto-carbon.jpg",
+      shortDescription:
+        "Standard 10-inch CTO extruded carbon block cartridge for drinking water chlorine, odor, and chemical reduction.",
+      detailedDescription:
+        "The FlowGuard FG-WF-009 10-inch CTO Carbon Block Filter Cartridge protects RO membranes from chlorine damage while improving water clarity, taste, and odor in domestic and office purifiers.",
+      features: [
+        "Standard 10-inch × 2.5-inch universal cartridge size",
+        "High chlorine adsorption capacity",
+        "Outer netting wrap increases mechanical durability",
+        "Essential pre-membrane protection for RO systems",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-009",
+        "Length": "10 inch",
+        "Filter Media": "Extruded CTO Carbon Block",
+        "Application": "RO Pre-Carbon & Under-Sink Systems",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard 10-inch × 2.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "20-inch CTO Carbon Block Filter Cartridge",
+      slug: "fg-wf-010-20-inch-cto-carbon-block-filter-cartridge",
+      code: "FG-WF-010",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-cto-carbon.jpg",
+      shortDescription:
+        "20-inch CTO carbon block filter cartridge providing extended chlorine and organic contaminant removal for commercial systems.",
+      detailedDescription:
+        "The FG-WF-010 20-inch CTO Carbon Block Filter Cartridge offers twice the carbon contact time of standard 10-inch blocks, making it ideal for commercial beverage, ice-maker, and RO feed lines.",
+      features: [
+        "Extended 20-inch carbon block for longer contact time",
+        "High dirt-holding capacity and chlorine reduction",
+        "Durable outer mesh and compression gaskets",
+        "Fits standard 20-inch slim housings",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-010",
+        "Length": "20 inch",
+        "Filter Media": "Extruded CTO Carbon Block",
+        "Application": "Commercial RO & Beverage Lines",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard 20-inch × 2.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "10-inch String Wound Filter Cartridge",
+      slug: "fg-wf-011-10-inch-string-wound-filter-cartridge",
+      code: "FG-WF-011",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-string-wound.jpg",
+      shortDescription:
+        "10-inch precision string-wound polypropylene sediment cartridge for high-turbidity water supplies.",
+      detailedDescription:
+        "The FG-WF-011 10-inch String Wound Filter Cartridge features tightly wound polypropylene yarn around a rigid core, delivering superior depth filtration for water with heavy sand, silt, or rust.",
+      features: [
+        "Precision diamond-pattern wound polypropylene yarn",
+        "High sediment holding capacity in turbid water",
+        "Rigid inner core resists high differential pressure",
+        "Fits standard 10-inch filter housings",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-011",
+        "Length": "10 inch",
+        "Filter Media": "String-Wound Polypropylene",
+        "Application": "High-Turbidity Sediment Filtration",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard 10-inch × 2.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "10-inch String Wound Filter Cartridge",
+      slug: "fg-wf-012-10-inch-string-wound-filter-cartridge",
+      code: "FG-WF-012",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-string-wound.jpg",
+      shortDescription:
+        "10-inch wound sediment filter cartridge engineered for consistent particle retention and extended service life.",
+      detailedDescription:
+        "Constructed with continuous polypropylene cord, the FG-WF-012 10-inch String Wound Filter Cartridge captures coarse and fine suspended solids while maintaining dependable flow.",
+      features: [
+        "Continuous wound yarn prevents media channeling",
+        "Strong chemical and temperature compatibility",
+        "Ideal for borewell, tank, and municipal pre-filtration",
+        "Standard 10-inch × 2.5-inch format",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-012",
+        "Length": "10 inch",
+        "Filter Media": "String-Wound Polypropylene",
+        "Application": "Pre-Filtration & Industrial Water",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard 10-inch × 2.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "10-inch String Wound Filter Cartridge",
+      slug: "fg-wf-013-10-inch-string-wound-filter-cartridge",
+      code: "FG-WF-013",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-string-wound.jpg",
+      shortDescription:
+        "Heavy-duty 10-inch string-wound cartridge for industrial, commercial, and residential sediment control.",
+      detailedDescription:
+        "The FlowGuard FG-WF-013 10-inch String Wound Filter Cartridge provides graded depth filtration from outer coarse layers to inner fine layers, maximizing dirt retention before replacement.",
+      features: [
+        "True depth filtration from outer to inner core",
+        "Low pressure loss across operating life",
+        "Rigid perforated polypropylene center core",
+        "Universal 10-inch housing compatibility",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-013",
+        "Length": "10 inch",
+        "Filter Media": "String-Wound Polypropylene",
+        "Application": "Commercial & Residential Sediment",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard 10-inch × 2.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "Granular Activated Carbon (GAC) Filter Cartridge",
+      slug: "fg-wf-014-granular-activated-carbon-filter-cartridge",
+      code: "FG-WF-014",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-gac-udf.jpg",
+      shortDescription:
+        "Granular Activated Carbon (GAC) cartridge engineered for chlorine, taste, odor, and organic chemical adsorption.",
+      detailedDescription:
+        "The FG-WF-014 Granular Activated Carbon (GAC) Filter Cartridge uses high-surface-area activated carbon granules inside an axial-flow canister to maximize water-to-carbon contact.",
+      features: [
+        "High-adsorption granular activated carbon bed",
+        "Axial-flow design maximizes contact time",
+        "Internal post-filter pad prevents carbon dust carryover",
+        "Improves taste and removes chlorine and odors",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-014",
+        "Filter Type": "GAC / UDF Canister",
+        "Filter Media": "Granular Activated Carbon",
+        "Application": "RO Stage-2 & Taste/Odor Polishing",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard 10-inch × 2.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "Granular Activated Carbon (GAC) Filter Cartridge",
+      slug: "fg-wf-015-granular-activated-carbon-filter-cartridge",
+      code: "FG-WF-015",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-gac-udf.jpg",
+      shortDescription:
+        "High-purity GAC water filter cartridge for under-sink purifiers and multi-stage reverse osmosis systems.",
+      detailedDescription:
+        "Designed for reliable chemical and odor reduction, the FG-WF-015 GAC Filter Cartridge effectively removes free chlorine, volatile organics, and unpleasant tastes from drinking water.",
+      features: [
+        "High-grade activated carbon media",
+        "Top compression gasket prevents water bypass",
+        "Low pressure drop for residential RO units",
+        "Standard 10-inch housing compatibility",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-015",
+        "Filter Type": "GAC / UDF Canister",
+        "Filter Media": "Granular Activated Carbon",
+        "Application": "Drinking Water & RO Systems",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard 10-inch × 2.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "UDF Big Blue Granular Activated Carbon Filter Cartridge",
+      slug: "fg-wf-016-udf-big-blue-gac-filter-cartridge",
+      code: "FG-WF-016",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-gac-udf.jpg",
+      shortDescription:
+        "Big Blue UDF granular activated carbon cartridge for high-flow whole-house chlorine and odor treatment.",
+      detailedDescription:
+        "The FG-WF-016 UDF Big Blue Granular Activated Carbon Filter Cartridge combines large-volume carbon capacity with minimal flow restriction, ideal for whole-home and commercial point-of-entry systems.",
+      features: [
+        "Large-capacity Big Blue 4.5-inch carbon canister",
+        "High flow rate with minimal pressure drop",
+        "Built-in sediment pads retain carbon fines",
+        "Reduces chlorine, taste, odor, and organics",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-016",
+        "Housing Standard": "Big Blue (4.5\" OD)",
+        "Filter Media": "Granular Activated Carbon (UDF)",
+        "Application": "Point-of-Entry & Whole-House",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard Big Blue 4.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "UDF Big Blue Granular Activated Carbon Filter Cartridge",
+      slug: "fg-wf-017-udf-big-blue-gac-filter-cartridge",
+      code: "FG-WF-017",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-gac-udf.jpg",
+      shortDescription:
+        "Heavy-duty Big Blue UDF granular activated carbon cartridge for commercial and villa mainline water treatment.",
+      detailedDescription:
+        "Engineered for high-throughput water lines, the FG-WF-017 UDF Big Blue Granular Activated Carbon Filter Cartridge delivers long-lasting chemical adsorption and clean, odor-free water across all outlets.",
+      features: [
+        "High-volume activated carbon bed for extended life",
+        "Durable Big Blue canister with blue end caps",
+        "Consistent chlorine and VOC reduction",
+        "Fits standard Big Blue 4.5-inch housings",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-017",
+        "Housing Standard": "Big Blue (4.5\" OD)",
+        "Filter Media": "Granular Activated Carbon (UDF)",
+        "Application": "Commercial & Villa Mainline",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard Big Blue 4.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "3-Piece Water Filter Cartridge Set",
+      slug: "fg-wf-018-set-3-piece-water-filter-cartridge-set",
+      code: "FG-WF-018 SET",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-3pc-set.jpg",
+      shortDescription:
+        "Complete 3-stage replacement filter cartridge set (PP Sediment + GAC + CTO) for 10-inch RO and under-sink systems.",
+      detailedDescription:
+        "The FlowGuard FG-WF-018 SET provides a complete 3-stage pre-filtration pack including spun PP sediment, granular activated carbon (GAC), and extruded CTO carbon block cartridges for convenient scheduled maintenance.",
+      features: [
+        "Complete 3-stage pre-filtration kit (PP + GAC + CTO)",
+        "Covers sediment, chlorine, odor, and chemical reduction",
+        "Universal 10-inch × 2.5-inch cartridge sizing",
+        "Convenient boxed set for routine RO servicing",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-018 SET",
+        "Set Contents": "PP + GAC + CTO (3 Cartridges)",
+        "Length": "10 inch Standard",
+        "Application": "3-Stage & 5-Stage RO Systems",
+        "Packaging Unit": "1 SET (3 PCS)",
+      },
+      compatibility: "Standard 10-inch 3-stage and 5-stage RO water purifiers.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "3-Piece Water Filter Cartridge Set",
+      slug: "fg-wf-019-set-3-piece-water-filter-cartridge-set",
+      code: "FG-WF-019 SET",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-3pc-set.jpg",
+      shortDescription:
+        "3-piece replacement water filter cartridge pack engineered for domestic and commercial multi-stage water purifiers.",
+      detailedDescription:
+        "The FG-WF-019 SET bundles three matched 10-inch filtration stages to restore water clarity, protect RO membranes, and deliver fresh-tasting drinking water.",
+      features: [
+        "Matched 3-cartridge replacement pack",
+        "Removes rust, sand, chlorine, and organic odors",
+        "Standard 10-inch × 2.5-inch universal fit",
+        "Ready-to-install boxed retail/wholesale pack",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-019 SET",
+        "Set Contents": "3-Stage Replacement Pack",
+        "Length": "10 inch Standard",
+        "Application": "Under-Sink & RO Purifiers",
+        "Packaging Unit": "1 SET (3 PCS)",
+      },
+      compatibility: "Standard 10-inch multi-stage water filtration systems.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "Transparent Mixed Filter Media Cartridge",
+      slug: "fg-wf-020-transparent-mixed-filter-media",
+      code: "FG-WF-020",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-mixed-media.jpg",
+      shortDescription:
+        "Multi-layer transparent filter cartridge combining ceramic balls, activated carbon, and ion-exchange resin media.",
+      detailedDescription:
+        "The FlowGuard FG-WF-020 Transparent Mixed Filter Media Cartridge integrates multiple specialized filtration media in a clear housing for simultaneous dechlorination, softening, and mineral conditioning.",
+      features: [
+        "Clear housing allows visual media inspection",
+        "Multi-layer ceramic, activated carbon, and resin media",
+        "Supports water softening and taste improvement",
+        "Fits standard 10-inch filter housings",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-020",
+        "Housing Body": "Transparent Canister",
+        "Filter Media": "Mixed Ceramic / Carbon / Resin",
+        "Application": "Multi-Stage Water Conditioning",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard 10-inch × 2.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "Transparent Mixed Filter Media Cartridge",
+      slug: "fg-wf-021-transparent-mixed-filter-media",
+      code: "FG-WF-021",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-mixed-media.jpg",
+      shortDescription:
+        "Transparent multi-media water conditioning cartridge designed for scale reduction and multi-contaminant polishing.",
+      detailedDescription:
+        "Built with layered mineral, carbon, and resin beds inside a clear canister, the FG-WF-021 Transparent Mixed Filter Media Cartridge provides balanced water conditioning for residential and office purifiers.",
+      features: [
+        "Layered multi-media bed for broad contaminant reduction",
+        "Transparent body for easy condition monitoring",
+        "Durable blue end caps with sealing gaskets",
+        "Standard 10-inch housing compatibility",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-021",
+        "Housing Body": "Transparent Canister",
+        "Filter Media": "Mixed Conditioning Media",
+        "Application": "RO & Drinking Water Conditioning",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard 10-inch × 2.5-inch filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "Pleated Filter Cartridge",
+      slug: "fg-wf-022-pleated-filter-cartridge",
+      code: "FG-WF-022",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-pleated.jpg",
+      shortDescription:
+        "Washable pleated sediment filter cartridge offering high surface area and low pressure drop for clean water flow.",
+      detailedDescription:
+        "The FlowGuard FG-WF-022 Pleated Filter Cartridge uses deeply pleated synthetic media to maximize surface area, allowing higher flow rates and easy rinsing for extended service life.",
+      features: [
+        "High-surface-area pleated synthetic media",
+        "Washable and reusable for reduced operating cost",
+        "Low pressure drop even at high flow rates",
+        "Resistant to bacterial and chemical attack",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-022",
+        "Filter Type": "Pleated Sediment Element",
+        "Filter Media": "Pleated Polyester / Polypropylene",
+        "Application": "High-Flow Sediment Filtration",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard 10-inch / 20-inch sediment filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "Pleated Filter Cartridge",
+      slug: "fg-wf-023-pleated-filter-cartridge",
+      code: "FG-WF-023",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-pleated.jpg",
+      shortDescription:
+        "High-flow pleated sediment cartridge engineered for residential mainline and commercial pre-filtration.",
+      detailedDescription:
+        "The FG-WF-023 Pleated Filter Cartridge captures fine sediment across an expanded pleated surface, delivering steady water pressure and dependable downstream equipment protection.",
+      features: [
+        "Expanded pleat geometry for higher dirt capacity",
+        "Durable molded end caps prevent bypass",
+        "Reusable pleated media for cost-effective maintenance",
+        "Suitable for residential and commercial water lines",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-023",
+        "Filter Type": "Pleated Sediment Element",
+        "Filter Media": "Pleated Synthetic Media",
+        "Application": "Mainline & Commercial Pre-Filtration",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard sediment filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "Pleated Filter Cartridge",
+      slug: "fg-wf-024-pleated-filter-cartridge",
+      code: "FG-WF-024",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-pleated.jpg",
+      shortDescription:
+        "Heavy-duty pleated water filter cartridge designed for high-capacity industrial and commercial sediment control.",
+      detailedDescription:
+        "Constructed for demanding filtration loops, the FG-WF-024 Pleated Filter Cartridge combines rigid structural support with deep-pleated media for consistent particulate removal.",
+      features: [
+        "Heavy-duty pleated construction for high flow",
+        "Reinforced center core resists collapse",
+        "Low pressure drop across extended service cycles",
+        "Ideal for commercial RO pre-treatment",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-024",
+        "Filter Type": "Pleated Sediment Element",
+        "Filter Media": "Pleated Synthetic Media",
+        "Application": "Commercial & Industrial Filtration",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Commercial and industrial cartridge filter housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
+    {
+      name: "Pleated Filter Cartridge",
+      slug: "fg-wf-025-pleated-filter-cartridge",
+      code: "FG-WF-025",
+      categoryId: categoryMap["inline-water-filter-cartridges"],
+      image: "/images/water-filters/wf-pleated.jpg",
+      shortDescription:
+        "High-capacity pleated sediment cartridge providing reliable particle capture and long intervals between cleanings.",
+      detailedDescription:
+        "The FlowGuard FG-WF-025 Pleated Filter Cartridge delivers high-efficiency sediment retention with minimal flow restriction, protecting pumps, valves, and RO membranes.",
+      features: [
+        "Uniform pleat spacing maximizes usable media area",
+        "Washable surface extends cartridge lifespan",
+        "Molded end seals prevent unfiltered bypass",
+        "Built for commercial and residential water systems",
+      ],
+      specifications: {
+        "Part Number": "FG-WF-025",
+        "Filter Type": "Pleated Sediment Element",
+        "Filter Media": "Pleated Synthetic Media",
+        "Application": "Water Treatment & Pre-Filtration",
+        "Packaging Unit": "1 PCS",
+      },
+      compatibility: "Standard commercial and residential cartridge housings.",
+      isAvailable: true,
+      isFeatured: false,
+    },
   ];
 
-  for (const prod of PRODUCTS) {
+  const excelProducts = EXCEL_CATALOGUE_ROWS.map((row) =>
+    buildExcelProduct(row, categoryMap)
+  );
+  const allProducts = [...PRODUCTS, ...excelProducts];
+
+  for (const prod of allProducts) {
     await prisma.product.upsert({
       where: { code: prod.code },
       update: prod,
@@ -349,7 +1113,9 @@ async function main() {
     });
   }
 
-  console.log("Seeded 4 categories and 10 FlowGuard products.");
+  console.log(
+    `Seeded ${CATEGORIES.length} categories and ${allProducts.length} FlowGuard products.`
+  );
 }
 
 main()

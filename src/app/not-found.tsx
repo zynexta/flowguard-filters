@@ -8,9 +8,9 @@ export default function NotFound() {
     <PublicShell>
       <section className="mx-auto flex max-w-3xl flex-col items-center justify-center px-4 py-24 text-center">
         <div className="flex h-16 w-16 items-center justify-center bg-[#171717] text-white">
-          <PackageSearch className="h-8 w-8 text-[#D71920]" />
+          <PackageSearch className="h-8 w-8 text-[#8B1218]" />
         </div>
-        <p className="mt-6 font-mono text-xs font-bold uppercase tracking-[0.25em] text-[#D71920]">
+        <p className="mt-6 font-mono text-xs font-bold uppercase tracking-[0.25em] text-[#8B1218]">
           404 — Page Not Found
         </p>
         <h1 className="mt-2 text-3xl font-black tracking-tight text-neutral-900 sm:text-4xl">
@@ -22,7 +22,7 @@ export default function NotFound() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 bg-[#D71920] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] transition-colors"
+            className="inline-flex items-center gap-2 bg-[#8B1218] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
           >
             Browse Products
           </Link>

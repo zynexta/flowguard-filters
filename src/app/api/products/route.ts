@@ -21,6 +21,8 @@ export async function GET(request: NextRequest) {
         { name: { contains: q, mode: "insensitive" } },
         { code: { contains: q, mode: "insensitive" } },
         { shortDescription: { contains: q, mode: "insensitive" } },
+        { detailedDescription: { contains: q, mode: "insensitive" } },
+        { compatibility: { contains: q, mode: "insensitive" } },
         { category: { name: { contains: q, mode: "insensitive" } } },
       ];
     }
@@ -41,7 +43,7 @@ export async function GET(request: NextRequest) {
       where.isAvailable = false;
     }
 
-    const take = limitParam ? Math.min(Math.max(parseInt(limitParam, 10) || 50, 1), 100) : undefined;
+    const take = limitParam ? Math.min(Math.max(parseInt(limitParam, 10) || 50, 1), 250) : undefined;
 
     const products = await prisma.product.findMany({
       where,

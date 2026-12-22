@@ -48,6 +48,16 @@ const SLIDES: HeroSlide[] = [
     ctaLabel: "DISCOVER FLOWGUARD",
     ctaHref: "/about",
   },
+  {
+    id: 4,
+    image: "/images/hero-4.jpg",
+    eyebrow: "PURE WATER FILTRATION SYSTEMS",
+    headline: "CLEAN WATER. BUILT TO LAST.",
+    description:
+      "Inline T33, PP sediment, CTO carbon block, GAC, and pleated water filter cartridges for residential and commercial purification.",
+    ctaLabel: "EXPLORE WATER FILTERS",
+    ctaHref: "/products?category=inline-water-filter-cartridges",
+  },
 ];
 
 export function HeroCarousel() {
@@ -113,7 +123,7 @@ export function HeroCarousel() {
                 transition={{ duration: 0.45, ease: "easeOut" }}
                 className="flex flex-col items-start text-left"
               >
-                <div className="inline-flex items-center border-l-4 border-[#D71920] pl-3 py-0.5">
+                <div className="inline-flex items-center border-l-4 border-[#8B1218] pl-3 py-0.5">
                   <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#BFC0C2]">
                     {slide.eyebrow}
                   </span>
@@ -130,7 +140,7 @@ export function HeroCarousel() {
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <Link
                     href={slide.ctaHref}
-                    className="inline-flex items-center gap-2 bg-[#D71920] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#b31218]"
+                    className="inline-flex items-center gap-2 bg-[#8B1218] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#680C11]"
                   >
                     {slide.ctaLabel}
                     <ArrowRight className="h-4 w-4" />
@@ -163,7 +173,7 @@ export function HeroCarousel() {
                   onClick={() => setCurrent(idx)}
                   className={cn(
                     "h-1.5 transition-all duration-300",
-                    active ? "w-10 bg-[#D71920]" : "w-5 bg-white/40 hover:bg-white/75"
+                    active ? "w-10 bg-[#8B1218]" : "w-5 bg-white/40 hover:bg-white/75"
                   )}
                 />
               );
@@ -179,7 +189,7 @@ export function HeroCarousel() {
               type="button"
               onClick={prevSlide}
               aria-label="Previous slide"
-              className="flex h-10 w-10 items-center justify-center border border-white/25 bg-black/50 text-white backdrop-blur-xs transition-colors hover:border-[#D71920] hover:bg-[#D71920]"
+              className="flex h-10 w-10 items-center justify-center border border-white/25 bg-black/50 text-white backdrop-blur-xs transition-colors hover:border-[#8B1218] hover:bg-[#8B1218]"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -187,7 +197,7 @@ export function HeroCarousel() {
               type="button"
               onClick={nextSlide}
               aria-label="Next slide"
-              className="flex h-10 w-10 items-center justify-center border border-white/25 bg-black/50 text-white backdrop-blur-xs transition-colors hover:border-[#D71920] hover:bg-[#D71920]"
+              className="flex h-10 w-10 items-center justify-center border border-white/25 bg-black/50 text-white backdrop-blur-xs transition-colors hover:border-[#8B1218] hover:bg-[#8B1218]"
             >
               <ArrowRight className="h-4 w-4" />
             </button>

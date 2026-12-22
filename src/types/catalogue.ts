@@ -31,3 +31,16 @@ export interface ProductDTO {
   createdAt?: string | Date;
   updatedAt?: string | Date;
 }
+
+export interface EnquiryDTO {
+  id: string;
+  name: string;
+  company: string | null;
+  phone: string;
+  email: string | null;
+  productCode: string | null;
+  message: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+}

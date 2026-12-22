@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getAdminSession } from "@/lib/auth";
 import { categoryUpdateSchema } from "@/lib/validators";
 import { slugify } from "@/lib/utils";
+import { cleanupUnusedCloudinaryImage } from "@/lib/cloudinary";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -84,6 +85,10 @@ export async function PUT(request: NextRequest, context: RouteContext) {
       },
     });
 
+    if (existing.image && category.image !== existing.image) {
+      await cleanupUnusedCloudinaryImage(existing.image);
+    }
+
     return NextResponse.json({ category });
   } catch (error) {
     console.error("PUT /api/categories/[id] error:", error);
@@ -121,6 +126,7 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     }
 
     await prisma.category.delete({ where: { id } });
+    await cleanupUnusedCloudinaryImage(existing.image);
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("DELETE /api/categories/[id] error:", error);

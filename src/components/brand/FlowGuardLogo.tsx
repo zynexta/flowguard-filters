@@ -31,21 +31,21 @@ export function FlowGuardLogo({
           <path
             d="M 10 24 A 24 24 0 0 1 56 22"
             fill="none"
-            stroke="#D71920"
+            stroke="#8B1218"
             strokeWidth="3.5"
             strokeLinecap="round"
           />
           <path
             d="M 11 43 A 24 24 0 0 0 54 44"
             fill="none"
-            stroke="#D71920"
+            stroke="#8B1218"
             strokeWidth="3.5"
             strokeLinecap="round"
           />
           {/* Stylized italic F in Red */}
           <path
             d="M 16 20 L 34 20 L 32.5 25.5 L 22 25.5 L 20.8 30 L 30 30 L 28.5 35 L 19.5 35 L 17 44 L 11 44 Z"
-            fill="#D71920"
+            fill="#8B1218"
           />
           {/* Stylized italic G in Black/White */}
           <path
@@ -62,7 +62,7 @@ export function FlowGuardLogo({
                 "font-black italic tracking-tighter",
                 compact ? "text-xl" : "text-2xl sm:text-[26px]"
               )}
-              style={{ color: "#D71920" }}
+              style={{ color: "#8B1218" }}
             >
               Flow
             </span>
@@ -78,14 +78,14 @@ export function FlowGuardLogo({
           </div>
 
           <div className="mt-0.5 flex items-center gap-1.5">
-            <span className="h-[2.5px] flex-1 bg-[#D71920]" />
+            <span className="h-[2.5px] flex-1 bg-[#8B1218]" />
             <span
               className="text-[9px] sm:text-[10px] font-extrabold italic tracking-[0.26em] uppercase"
               style={{ color: guardColor }}
             >
               FILTERS
             </span>
-            <span className="h-[2.5px] flex-1 bg-[#D71920]" />
+            <span className="h-[2.5px] flex-1 bg-[#8B1218]" />
           </div>
         </div>
       </div>

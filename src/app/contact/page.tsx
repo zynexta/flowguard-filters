@@ -52,7 +52,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             {/* Left: Official Company Details + Map Placeholder */}
             <div className="lg:col-span-5 space-y-6">
               <div className="border border-neutral-200 bg-[#F6F7F8] p-6 sm:p-8">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D71920]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8B1218]">
                   Official Company Details
                 </span>
                 <h2 className="mt-2 text-xl font-black text-neutral-900">
@@ -61,7 +61,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
                 <div className="mt-6 space-y-5 text-sm">
                   <div className="flex items-start gap-3">
-                    <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-[#D71920]" />
+                    <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-[#8B1218]" />
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                         Building
@@ -71,7 +71,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#D71920]" />
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#8B1218]" />
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                         Address
@@ -82,14 +82,14 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#D71920]" />
+                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#8B1218]" />
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                         Phone
                       </p>
                       <a
                         href={COMPANY_INFO.phoneHref}
-                        className="text-base font-bold text-neutral-900 hover:text-[#D71920] transition-colors"
+                        className="text-base font-bold text-neutral-900 hover:text-[#8B1218] transition-colors"
                       >
                         {COMPANY_INFO.phone}
                       </a>
@@ -102,14 +102,14 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     href={COMPANY_INFO.phoneHref}
                     className="inline-flex flex-1 items-center justify-center gap-2 bg-[#171717] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-black transition-colors"
                   >
-                    <Phone className="h-4 w-4 text-[#D71920]" />
+                    <Phone className="h-4 w-4 text-[#8B1218]" />
                     Call Now
                   </a>
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 bg-[#D71920] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] transition-colors"
+                    className="inline-flex flex-1 items-center justify-center gap-2 bg-[#8B1218] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
                   >
                     <MessageSquare className="h-4 w-4" />
                     WhatsApp Us
@@ -121,7 +121,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               <div className="border border-dashed border-neutral-300 bg-[#F6F7F8] p-6">
                 <div className="flex items-start gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#171717] text-white">
-                    <Navigation className="h-5 w-5 text-[#D71920]" />
+                    <Navigation className="h-5 w-5 text-[#8B1218]" />
                   </div>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-neutral-900">
@@ -142,7 +142,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             {/* Right: Enquiry Form */}
             <div className="lg:col-span-7">
               <div className="border border-neutral-200 bg-white p-6 sm:p-8 shadow-xs">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D71920]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8B1218]">
                   Send a Message
                 </span>
                 <h2 className="mt-1 text-2xl font-black tracking-tight text-neutral-900">

@@ -2,7 +2,7 @@ import React from "react";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getAdminSession } from "@/lib/auth";
-import { getCategories, getProducts } from "@/lib/catalogue";
+import { getCategories, getEnquiries, getProducts } from "@/lib/catalogue";
 import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
 
 export const dynamic = "force-dynamic";
@@ -18,9 +18,10 @@ export default async function AdminPage() {
     redirect("/admin/login");
   }
 
-  const [categories, products] = await Promise.all([
+  const [categories, products, enquiries] = await Promise.all([
     getCategories(),
     getProducts(),
+    getEnquiries(),
   ]);
 
   return (
@@ -28,6 +29,7 @@ export default async function AdminPage() {
       username={session.username}
       initialCategories={categories}
       initialProducts={products}
+      initialEnquiries={enquiries}
     />
   );
 }

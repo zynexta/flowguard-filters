@@ -1,0 +1,85 @@
+"use client";
+
+import React, { useRef } from "react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ProductCard } from "@/components/products/ProductCard";
+import type { ProductDTO } from "@/types/catalogue";
+
+interface FeaturedProductsRowProps {
+  products: ProductDTO[];
+}
+
+export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollByDirection = (direction: "left" | "right") => {
+    const container = scrollRef.current;
+    if (!container) return;
+    const distance = Math.max(container.clientWidth * 0.75, 280);
+    container.scrollBy({
+      left: direction === "left" ? -distance : distance,
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <div>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B1218]">
+            Core Catalogue
+          </span>
+          <h2 className="mt-1 text-3xl font-black tracking-tight text-neutral-900">
+            Featured Filters
+          </h2>
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          {products.length > 2 && (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => scrollByDirection("left")}
+                aria-label="Scroll featured filters left"
+                className="inline-flex h-10 w-10 items-center justify-center border border-neutral-300 bg-white text-neutral-800 hover:border-[#8B1218] hover:text-[#8B1218] transition-colors"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollByDirection("right")}
+                aria-label="Scroll featured filters right"
+                className="inline-flex h-10 w-10 items-center justify-center border border-neutral-300 bg-white text-neutral-800 hover:border-[#8B1218] hover:text-[#8B1218] transition-colors"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          )}
+
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-2 bg-[#171717] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#8B1218] transition-colors"
+          >
+            View All Products <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+
+      <div
+        ref={scrollRef}
+        className="mt-8 flex snap-x snap-mandatory gap-3 sm:gap-5 overflow-x-auto pb-2 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {products.map((product) => (
+          <div
+            key={product.id}
+            className="w-[calc(50%-6px)] sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] shrink-0 snap-start flex [&>*]:w-full"
+          >
+            <ProductCard product={product} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+

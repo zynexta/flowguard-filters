@@ -61,7 +61,7 @@ export default function AdminLoginPage() {
 
         {error && (
           <div className="mt-5 flex items-start gap-2.5 border border-red-200 bg-red-50 p-3.5 text-sm text-red-800">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D71920]" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#8B1218]" />
             <span>{error}</span>
           </div>
         )}
@@ -78,7 +78,7 @@ export default function AdminLoginPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="admin"
-              className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 text-sm text-neutral-900 focus:border-[#D71920] focus:outline-none"
+              className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 text-sm text-neutral-900 focus:border-[#8B1218] focus:outline-none"
             />
           </div>
 
@@ -93,14 +93,14 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••••••"
-              className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 text-sm text-neutral-900 focus:border-[#D71920] focus:outline-none"
+              className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 text-sm text-neutral-900 focus:border-[#8B1218] focus:outline-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={isLoading}
-            className="mt-2 inline-flex w-full items-center justify-center gap-2 bg-[#D71920] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] transition-colors disabled:opacity-60"
+            className="mt-2 inline-flex w-full items-center justify-center gap-2 bg-[#8B1218] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors disabled:opacity-60"
           >
             {isLoading ? (
               <>
@@ -117,7 +117,7 @@ export default function AdminLoginPage() {
         <div className="mt-6 border-t border-neutral-200 pt-4 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neutral-600 hover:text-[#D71920] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neutral-600 hover:text-[#8B1218] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Return to Public Website
           </Link>

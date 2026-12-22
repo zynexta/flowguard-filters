@@ -74,7 +74,7 @@ export function ContactForm({ initialProductCode = "" }: ContactFormProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218]"
+                  className="inline-flex items-center gap-2 bg-[#8B1218] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11]"
                 >
                   <MessageSquare className="h-3.5 w-3.5" />
                   Send via WhatsApp Now
@@ -87,7 +87,7 @@ export function ContactForm({ initialProductCode = "" }: ContactFormProps) {
 
       {status === "error" && (
         <div className="flex items-start gap-2.5 border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#D71920]" />
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#8B1218]" />
           <p>{feedback}</p>
         </div>
       )}
@@ -95,7 +95,7 @@ export function ContactForm({ initialProductCode = "" }: ContactFormProps) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className="block text-xs font-bold uppercase tracking-wider text-neutral-700">
-            Full Name <span className="text-[#D71920]">*</span>
+            Full Name <span className="text-[#8B1218]">*</span>
           </label>
           <input
             type="text"
@@ -103,7 +103,7 @@ export function ContactForm({ initialProductCode = "" }: ContactFormProps) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 text-sm text-neutral-900 focus:border-[#D71920] focus:outline-none"
+            className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 text-sm text-neutral-900 focus:border-[#8B1218] focus:outline-none"
           />
         </div>
         <div>
@@ -115,7 +115,7 @@ export function ContactForm({ initialProductCode = "" }: ContactFormProps) {
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Optional company name"
-            className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 text-sm text-neutral-900 focus:border-[#D71920] focus:outline-none"
+            className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 text-sm text-neutral-900 focus:border-[#8B1218] focus:outline-none"
           />
         </div>
       </div>
@@ -123,7 +123,7 @@ export function ContactForm({ initialProductCode = "" }: ContactFormProps) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className="block text-xs font-bold uppercase tracking-wider text-neutral-700">
-            Phone / WhatsApp <span className="text-[#D71920]">*</span>
+            Phone / WhatsApp <span className="text-[#8B1218]">*</span>
           </label>
           <input
             type="tel"
@@ -131,7 +131,7 @@ export function ContactForm({ initialProductCode = "" }: ContactFormProps) {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+971 ..."
-            className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 text-sm text-neutral-900 focus:border-[#D71920] focus:outline-none"
+            className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 text-sm text-neutral-900 focus:border-[#8B1218] focus:outline-none"
           />
         </div>
         <div>
@@ -143,7 +143,7 @@ export function ContactForm({ initialProductCode = "" }: ContactFormProps) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 text-sm text-neutral-900 focus:border-[#D71920] focus:outline-none"
+            className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 text-sm text-neutral-900 focus:border-[#8B1218] focus:outline-none"
           />
         </div>
       </div>
@@ -157,13 +157,13 @@ export function ContactForm({ initialProductCode = "" }: ContactFormProps) {
           value={productCode}
           onChange={(e) => setProductCode(e.target.value)}
           placeholder="e.g. FG-AF-001"
-          className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 font-mono text-sm text-neutral-900 focus:border-[#D71920] focus:outline-none"
+          className="mt-1.5 h-11 w-full border border-neutral-300 bg-white px-3.5 font-mono text-sm text-neutral-900 focus:border-[#8B1218] focus:outline-none"
         />
       </div>
 
       <div>
         <label className="block text-xs font-bold uppercase tracking-wider text-neutral-700">
-          Enquiry Message <span className="text-[#D71920]">*</span>
+          Enquiry Message <span className="text-[#8B1218]">*</span>
         </label>
         <textarea
           required
@@ -171,14 +171,14 @@ export function ContactForm({ initialProductCode = "" }: ContactFormProps) {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us which automotive filters, quantities, or vehicle references you need..."
-          className="mt-1.5 w-full border border-neutral-300 bg-white p-3.5 text-sm text-neutral-900 focus:border-[#D71920] focus:outline-none"
+          className="mt-1.5 w-full border border-neutral-300 bg-white p-3.5 text-sm text-neutral-900 focus:border-[#8B1218] focus:outline-none"
         />
       </div>
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#D71920] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#b31218] disabled:opacity-60"
+        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#8B1218] px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#680C11] disabled:opacity-60"
       >
         {status === "submitting" ? (
           <>

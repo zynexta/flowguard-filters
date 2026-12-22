@@ -16,11 +16,17 @@ interface ProductSearchBoxProps {
   autoFocus?: boolean;
 }
 
-const SUGGESTED_QUERIES = ["FG-AF-001", "Oil Filter", "Diesel", "Cabin"];
+const SUGGESTED_QUERIES = [
+  "FGO14000NN",
+  "P559000",
+  "LF14000NN",
+  "FG-AF-001",
+  "FG-WF-001",
+];
 
 export function ProductSearchBox({
   variant = "navbar",
-  placeholder = "Search filter name, code (FG-AF-001), or category...",
+  placeholder = "Search by FlowGuard code, OEM no. (P559000), or Fleetguard ref...",
   onSelectResult,
   className,
   autoFocus = false,
@@ -119,10 +125,10 @@ export function ProductSearchBox({
           className={cn(
             "w-full border bg-white text-neutral-900 placeholder:text-neutral-400 transition-colors focus:outline-none",
             isHero
-              ? "h-13 rounded-full border-neutral-300 pl-11 pr-32 text-sm sm:text-base focus:border-[#D71920]"
+              ? "h-13 rounded-none border-neutral-300 pl-11 pr-32 text-sm sm:text-base focus:border-[#8B1218]"
               : variant === "navbar"
-              ? "h-10 rounded-full border-neutral-300 pl-9 pr-9 text-sm focus:border-[#D71920]"
-              : "h-10 rounded-lg border-neutral-300 pl-9 pr-9 text-sm focus:border-[#D71920]"
+              ? "h-10 rounded-none border-neutral-300 pl-9 pr-9 text-sm focus:border-[#8B1218]"
+              : "h-10 rounded-none border-neutral-300 pl-9 pr-9 text-sm focus:border-[#8B1218]"
           )}
         />
 
@@ -143,7 +149,7 @@ export function ProductSearchBox({
         {isHero && (
           <button
             type="submit"
-            className="absolute right-1.5 top-1.5 bottom-1.5 rounded-full bg-[#D71920] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#b31218] transition-colors"
+            className="absolute right-1.5 top-1.5 bottom-1.5 rounded-none bg-[#8B1218] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
           >
             Search
           </button>
@@ -167,7 +173,7 @@ export function ProductSearchBox({
                       setQuery(term);
                       setIsOpen(true);
                     }}
-                    className="border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-700 hover:border-[#D71920] hover:text-[#D71920] transition-colors"
+                    className="border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-700 hover:border-[#8B1218] hover:text-[#8B1218] transition-colors"
                   >
                     {term}
                   </button>
@@ -176,7 +182,7 @@ export function ProductSearchBox({
             </div>
           ) : isLoading ? (
             <div className="flex items-center justify-center gap-2 py-6 text-sm text-neutral-500">
-              <Loader2 className="h-4 w-4 animate-spin text-[#D71920]" />
+              <Loader2 className="h-4 w-4 animate-spin text-[#8B1218]" />
               Searching FlowGuard catalogue...
             </div>
           ) : results.length > 0 ? (
@@ -191,7 +197,7 @@ export function ProductSearchBox({
                     setIsOpen(false);
                     onSelectResult?.();
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#D71920] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1218] hover:underline"
                 >
                   View all <ArrowRight className="h-3 w-3" />
                 </Link>
@@ -217,7 +223,7 @@ export function ProductSearchBox({
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] font-bold text-[#D71920]">
+                          <span className="font-mono text-[11px] font-bold text-[#8B1218]">
                             {product.code}
                           </span>
                           <span className="text-[11px] text-neutral-400">•</span>

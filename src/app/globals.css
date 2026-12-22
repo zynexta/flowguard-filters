@@ -3,8 +3,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --brand-red: #d71920;
-  --brand-red-dark: #b31218;
+  --brand-red: #8B1218;
+  --brand-red-dark: #680C11;
   --brand-black: #171717;
   --brand-silver: #bfc0c2;
   --surface-subtle: #f6f7f8;
@@ -38,7 +38,7 @@ body {
 .bg-carbon-hex {
   background-color: #171717;
   background-image:
-    radial-gradient(circle at 25% 25%, rgba(215, 25, 32, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 25% 25%, rgba(139, 18, 24, 0.08) 0%, transparent 45%),
     linear-gradient(30deg, #1d1d1d 12%, transparent 12.5%, transparent 87%, #1d1d1d 87.5%, #1d1d1d),
     linear-gradient(150deg, #1d1d1d 12%, transparent 12.5%, transparent 87%, #1d1d1d 87.5%, #1d1d1d),
     linear-gradient(30deg, #1d1d1d 12%, transparent 12.5%, transparent 87%, #1d1d1d 87.5%, #1d1d1d),
