@@ -224,61 +224,64 @@ export default async function HomePage() {
       </section>
 
       {/* 4. Product Category Highlights */}
-      <section className="border-y border-neutral-200 bg-[#F6F7F8] py-16 lg:py-20">
+      <section className="border-y border-neutral-800 bg-carbon-diagonal py-16 lg:py-20 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8B1218]">
                 Filtration Systems
               </span>
-              <h2 className="mt-1 text-3xl font-black tracking-tight text-neutral-900">
+              <h2 className="mt-1 text-3xl font-black tracking-tight text-white">
                 Product Categories
               </h2>
             </div>
             <Link
-              href="/products"
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neutral-900 hover:text-[#8B1218] transition-colors"
+              href="/categories"
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neutral-200 hover:text-white transition-colors"
             >
-              View All Categories <ArrowRight className="h-4 w-4" />
+              View All Categories <ArrowRight className="h-4 w-4 text-[#8B1218]" />
             </Link>
           </div>
 
           <div className="mt-8 sm:mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
-            {categories.map((cat) => (
-              <Link
-                key={cat.id}
-                href={`/products?category=${cat.slug}`}
-                className="group flex flex-col border border-neutral-200 bg-white transition-all hover:border-[#8B1218] hover:shadow-md"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F7F7] border-b border-neutral-100">
-                  {cat.image && (
-                    <Image
-                      src={cat.image}
-                      alt={cat.name}
-                      fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  )}
-                  <span className="absolute right-2 top-2 bg-[#171717]/90 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
-                    {cat._count?.products ?? 0} Items
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col p-3 sm:p-4">
-                  <h3 className="text-sm sm:text-[15px] font-bold leading-snug text-neutral-900 group-hover:text-[#8B1218] transition-colors">
-                    {cat.name}
-                  </h3>
-                  {cat.description && (
-                    <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-neutral-600">
-                      {cat.description}
-                    </p>
-                  )}
-                  <div className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#8B1218]">
-                    Explore Range <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+            {categories.map((cat) => {
+              const count = cat._count?.products ?? 0;
+              return (
+                <Link
+                  key={cat.id}
+                  href={`/products?category=${cat.slug}`}
+                  className="group flex flex-col border border-white/10 bg-white transition-all hover:border-[#8B1218] hover:shadow-[0_0_24px_rgba(139,18,24,0.28)]"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F7F7] border-b border-neutral-100">
+                    {cat.image && (
+                      <Image
+                        src={cat.image}
+                        alt={cat.name}
+                        fill
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    )}
+                    <span className="absolute right-2 top-2 bg-[#171717]/90 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                      {count} {count === 1 ? "Item" : "Items"}
+                    </span>
                   </div>
-                </div>
-              </Link>
-            ))}
+                  <div className="flex flex-1 flex-col p-3 sm:p-4">
+                    <h3 className="text-sm sm:text-[15px] font-bold leading-snug text-neutral-900 group-hover:text-[#8B1218] transition-colors">
+                      {cat.name}
+                    </h3>
+                    {cat.description && (
+                      <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-neutral-600">
+                        {cat.description}
+                      </p>
+                    )}
+                    <div className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#8B1218]">
+                      Explore Range <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
