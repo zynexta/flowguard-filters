@@ -224,7 +224,7 @@ export default async function HomePage() {
       </section>
 
       {/* 4. Product Category Highlights */}
-      <section className="border-y border-neutral-800 bg-carbon-diagonal py-16 lg:py-20 text-white">
+      <section className="border-y-2 border-[#8B1218] bg-carbon-diagonal py-16 lg:py-20 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
