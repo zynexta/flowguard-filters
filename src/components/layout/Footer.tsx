@@ -11,26 +11,28 @@ export function Footer() {
 
   return (
     <footer className="bg-carbon-diagonal text-white border-t-4 border-[#8B1218]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {/* Brand Column */}
-          <div className="lg:col-span-1">
+          <div className="border border-white/10 bg-white/[0.03] p-4 md:border-0 md:bg-transparent md:p-0 lg:col-span-1">
             <FlowGuardLogo variant="dark" showTagline />
-            <p className="mt-4 text-sm leading-relaxed text-neutral-300">
-              Precision automotive filtration solutions engineered for dependable engine protection and clean performance.
+            <p className="mt-3 sm:mt-4 text-xs sm:text-sm leading-relaxed text-neutral-300">
+              Precision automotive &amp; water filtration solutions engineered for dependable protection and clean performance.
             </p>
-            <div className="mt-5 inline-flex items-center gap-2 border border-neutral-700 bg-neutral-900/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#BFC0C2]">
+            <div className="mt-4 sm:mt-5 inline-flex items-center gap-2 border border-neutral-700 bg-neutral-900/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#BFC0C2]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#8B1218]" />
               Heavy Duty Performance
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#BFC0C2]">
-              Navigation
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+          {/* Mobile 2-Card Grid for Navigation & Categories */}
+          <div className="grid grid-cols-2 gap-3 md:contents">
+            {/* Quick Links */}
+            <div className="border border-white/10 bg-white/[0.03] p-4 md:border-0 md:bg-transparent md:p-0">
+              <h3 className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#BFC0C2]">
+                Navigation
+              </h3>
+              <ul className="mt-3 sm:mt-4 space-y-2 sm:space-y-2.5 text-xs sm:text-sm">
               <li>
                 <Link href="/" className="text-neutral-300 hover:text-white transition-colors">
                   Home
@@ -60,48 +62,65 @@ export function Footer() {
           </div>
 
           {/* Product Categories */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#BFC0C2]">
-              Filter Categories
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link
-                  href="/products?category=air-filters"
-                  className="text-neutral-300 hover:text-white transition-colors"
-                >
-                  Air Filters
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/products?category=oil-filters"
-                  className="text-neutral-300 hover:text-white transition-colors"
-                >
-                  Oil Filters
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/products?category=fuel-filters"
-                  className="text-neutral-300 hover:text-white transition-colors"
-                >
-                  Fuel Filters
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/products?category=cabin-ac-filters"
-                  className="text-neutral-300 hover:text-white transition-colors"
-                >
-                  Cabin / AC Filters
-                </Link>
-              </li>
-            </ul>
+            <div className="border border-white/10 bg-white/[0.03] p-4 md:border-0 md:bg-transparent md:p-0">
+              <h3 className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#BFC0C2]">
+                Filter Categories
+              </h3>
+              <ul className="mt-3 sm:mt-4 space-y-2 sm:space-y-2.5 text-xs sm:text-sm">
+                <li>
+                  <Link
+                    href="/products?category=air-filters"
+                    className="text-neutral-300 hover:text-white transition-colors"
+                  >
+                    Air Filters
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/products?category=oil-filters"
+                    className="text-neutral-300 hover:text-white transition-colors"
+                  >
+                    Oil Filters
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/products?category=fuel-filters"
+                    className="text-neutral-300 hover:text-white transition-colors"
+                  >
+                    Fuel Filters
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/products?category=cabin-ac-filters"
+                    className="text-neutral-300 hover:text-white transition-colors"
+                  >
+                    Cabin / AC Filters
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/products?category=coolant-filters"
+                    className="text-neutral-300 hover:text-white transition-colors"
+                  >
+                    Coolant Filters
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/products?category=inline-water-filter-cartridges"
+                    className="text-neutral-300 hover:text-white transition-colors"
+                  >
+                    Water Filters
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           {/* Company Contact */}
-          <div>
+          <div className="border border-white/10 bg-white/[0.03] p-4 md:border-0 md:bg-transparent md:p-0">
             <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#BFC0C2]">
               Company Details
             </h3>

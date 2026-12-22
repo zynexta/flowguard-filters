@@ -48,7 +48,7 @@ export function ProductCard({ product }: ProductCardProps) {
           )}
         </div>
 
-        <h3 className="mt-1 sm:mt-1.5 min-h-[2.25rem] sm:min-h-[2.75rem] line-clamp-2 text-sm sm:text-base font-bold leading-snug tracking-tight text-neutral-900 group-hover:text-[#8B1218] transition-colors">
+        <h3 className="mt-1 sm:mt-1.5 min-h-[2.25rem] sm:min-h-[2.75rem] line-clamp-2 break-words text-sm sm:text-base font-bold leading-snug tracking-tight text-neutral-900 group-hover:text-[#8B1218] transition-colors">
           <Link href={`/products/${product.slug}`}>{product.name}</Link>
         </h3>
 

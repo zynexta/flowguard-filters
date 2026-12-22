@@ -50,7 +50,7 @@ export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
           </h2>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-2.5">
           {products.length > 2 && (
             <div className="flex items-center gap-1.5">
               <button
@@ -99,15 +99,15 @@ export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
           ))}
         </div>
 
-        {/* Floating animated scroll hint arrows on the cards row */}
+        {/* Floating animated scroll hint arrows positioned over the product image area */}
         {canScrollLeft && (
           <button
             type="button"
             onClick={() => scrollByDirection("left")}
             aria-label="Previous featured filters"
-            className="absolute left-1 top-1/2 -translate-y-1/2 z-10 inline-flex h-9 w-9 items-center justify-center border border-neutral-300 bg-white/95 text-[#171717] shadow-md hover:border-[#8B1218] hover:text-[#8B1218] transition-colors"
+            className="absolute left-1.5 top-20 sm:top-24 z-10 inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-neutral-300 bg-white/95 text-[#171717] shadow-md hover:border-[#8B1218] hover:text-[#8B1218] transition-colors"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>
         )}
 
@@ -116,9 +116,9 @@ export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
             type="button"
             onClick={() => scrollByDirection("right")}
             aria-label="More featured filters"
-            className="absolute right-1 top-1/2 -translate-y-1/2 z-10 inline-flex h-9 w-9 items-center justify-center border border-[#8B1218] bg-[#8B1218] text-white shadow-md hover:bg-[#680C11] transition-colors"
+            className="absolute right-1.5 top-20 sm:top-24 z-10 inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center border border-[#8B1218] bg-[#8B1218] text-white shadow-md hover:bg-[#680C11] transition-colors"
           >
-            <ChevronRight className="h-5 w-5 animate-pulse" />
+            <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 animate-pulse" />
           </button>
         )}
       </div>
