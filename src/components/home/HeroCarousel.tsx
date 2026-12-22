@@ -87,7 +87,32 @@ export function HeroCarousel() {
       onMouseLeave={() => setIsPaused(false)}
       className="relative w-full overflow-hidden bg-[#171717] text-white"
     >
-      <div className="relative h-[500px] sm:h-[560px] lg:h-[640px] w-full">
+      <div className="relative flex flex-col sm:block min-h-[600px] sm:min-h-0 sm:h-[560px] lg:h-[640px] w-full">
+        {/* Mobile 16:9 Showcase Image (un-cropped, no text overlap) */}
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141416] sm:hidden">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`mobile-img-${slide.id}`}
+              initial={{ opacity: 0.35 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0.25 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={slide.image}
+                alt={slide.headline}
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-right"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#171717] to-transparent" />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Desktop Full-Bleed Background Image */}
         <AnimatePresence mode="wait">
           <motion.div
             key={slide.id}
@@ -95,7 +120,7 @@ export function HeroCarousel() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0.25 }}
             transition={{ duration: 0.65, ease: "easeOut" }}
-            className="absolute inset-0"
+            className="hidden sm:block absolute inset-0"
           >
             <Image
               src={slide.image}
@@ -103,16 +128,15 @@ export function HeroCarousel() {
               fill
               priority
               sizes="100vw"
-              className="object-cover object-center sm:object-right"
+              className="object-cover object-right"
             />
             {/* High-contrast dark directional scrim for crisp readability */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#111111]/95 via-[#111111]/75 to-[#111111]/30 sm:via-[#111111]/70 sm:to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/80 via-transparent to-transparent sm:hidden" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#111111]/95 via-[#111111]/70 to-transparent" />
           </motion.div>
         </AnimatePresence>
 
-        {/* Left Content Overlay */}
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+        {/* Left Content Overlay (Below image on mobile, overlaid on desktop) */}
+        <div className="relative z-10 mx-auto flex flex-1 sm:h-full max-w-7xl items-center px-4 pt-4 pb-20 sm:py-0 sm:px-6 lg:px-8">
           <div className="max-w-xl">
             <AnimatePresence mode="wait">
               <motion.div
