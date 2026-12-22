@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
+import { CategoriesRow } from "@/components/home/CategoriesRow";
 import { FeaturedProductsRow } from "@/components/home/FeaturedProductsRow";
 import { ProductSearchBox } from "@/components/products/ProductSearchBox";
 import { ProductCard } from "@/components/products/ProductCard";
@@ -243,46 +244,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 sm:mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
-            {categories.map((cat) => {
-              const count = cat._count?.products ?? 0;
-              return (
-                <Link
-                  key={cat.id}
-                  href={`/products?category=${cat.slug}`}
-                  className="group flex flex-col border-2 border-[#8B1218] bg-white transition-all hover:border-[#A3161D] hover:shadow-[0_0_24px_rgba(139,18,24,0.35)]"
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F7F7] border-b border-neutral-100">
-                    {cat.image && (
-                      <Image
-                        src={cat.image}
-                        alt={cat.name}
-                        fill
-                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    )}
-                    <span className="absolute right-2 top-2 bg-[#171717]/90 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
-                      {count} {count === 1 ? "Item" : "Items"}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-3 sm:p-4">
-                    <h3 className="text-sm sm:text-[15px] font-bold leading-snug text-neutral-900 group-hover:text-[#8B1218] transition-colors">
-                      {cat.name}
-                    </h3>
-                    {cat.description && (
-                      <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-neutral-600">
-                        {cat.description}
-                      </p>
-                    )}
-                    <div className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#8B1218]">
-                      Explore Range <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+          <CategoriesRow categories={categories} />
         </div>
       </section>
 
