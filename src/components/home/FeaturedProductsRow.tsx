@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { ProductCard } from "@/components/products/ProductCard";
 import type { ProductDTO } from "@/types/catalogue";
 
@@ -12,6 +12,21 @@ interface FeaturedProductsRowProps {
 
 export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateScrollHints = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 8);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  };
+
+  useEffect(() => {
+    updateScrollHints();
+    window.addEventListener("resize", updateScrollHints);
+    return () => window.removeEventListener("resize", updateScrollHints);
+  }, [products]);
 
   const scrollByDirection = (direction: "left" | "right") => {
     const container = scrollRef.current;
@@ -41,16 +56,18 @@ export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
               <button
                 type="button"
                 onClick={() => scrollByDirection("left")}
+                disabled={!canScrollLeft}
                 aria-label="Scroll featured filters left"
-                className="inline-flex h-10 w-10 items-center justify-center border border-neutral-300 bg-white text-neutral-800 hover:border-[#8B1218] hover:text-[#8B1218] transition-colors"
+                className="inline-flex h-10 w-10 items-center justify-center border border-neutral-300 bg-white text-neutral-800 hover:border-[#8B1218] hover:text-[#8B1218] disabled:opacity-40 transition-colors"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={() => scrollByDirection("right")}
+                disabled={!canScrollRight}
                 aria-label="Scroll featured filters right"
-                className="inline-flex h-10 w-10 items-center justify-center border border-neutral-300 bg-white text-neutral-800 hover:border-[#8B1218] hover:text-[#8B1218] transition-colors"
+                className="inline-flex h-10 w-10 items-center justify-center border border-neutral-300 bg-white text-neutral-800 hover:border-[#8B1218] hover:text-[#8B1218] disabled:opacity-40 transition-colors"
               >
                 <ArrowRight className="h-4 w-4" />
               </button>
@@ -66,20 +83,45 @@ export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
         </div>
       </div>
 
-      <div
-        ref={scrollRef}
-        className="mt-8 flex snap-x snap-mandatory gap-3 sm:gap-5 overflow-x-auto pb-2 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {products.map((product) => (
-          <div
-            key={product.id}
-            className="w-[calc(50%-6px)] sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] shrink-0 snap-start flex [&>*]:w-full"
+      <div className="relative mt-8">
+        <div
+          ref={scrollRef}
+          onScroll={updateScrollHints}
+          className="flex snap-x snap-mandatory gap-3 sm:gap-5 overflow-x-auto pb-2 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {products.map((product) => (
+            <div
+              key={product.id}
+              className="w-[calc(50%-6px)] sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] shrink-0 snap-start flex [&>*]:w-full"
+            >
+              <ProductCard product={product} />
+            </div>
+          ))}
+        </div>
+
+        {/* Floating animated scroll hint arrows on the cards row */}
+        {canScrollLeft && (
+          <button
+            type="button"
+            onClick={() => scrollByDirection("left")}
+            aria-label="Previous featured filters"
+            className="absolute left-1 top-1/2 -translate-y-1/2 z-10 inline-flex h-9 w-9 items-center justify-center border border-neutral-300 bg-white/95 text-[#171717] shadow-md hover:border-[#8B1218] hover:text-[#8B1218] transition-colors"
           >
-            <ProductCard product={product} />
-          </div>
-        ))}
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+        )}
+
+        {canScrollRight && (
+          <button
+            type="button"
+            onClick={() => scrollByDirection("right")}
+            aria-label="More featured filters"
+            className="absolute right-1 top-1/2 -translate-y-1/2 z-10 inline-flex h-9 w-9 items-center justify-center border border-[#8B1218] bg-[#8B1218] text-white shadow-md hover:bg-[#680C11] transition-colors"
+          >
+            <ChevronRight className="h-5 w-5 animate-pulse" />
+          </button>
+        )}
       </div>
     </div>
   );
 }
-

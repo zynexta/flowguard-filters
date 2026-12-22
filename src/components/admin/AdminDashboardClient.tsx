@@ -430,7 +430,7 @@ export function AdminDashboardClient({
       {/* Left Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-neutral-800 bg-[#171717] text-white transition-transform duration-200 lg:static lg:translate-x-0 lg:shrink-0",
+          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-neutral-800 bg-[#171717] text-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:shrink-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
@@ -453,7 +453,7 @@ export function AdminDashboardClient({
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 space-y-1 px-3 py-4">
+        <nav className="flex-1 overflow-y-auto space-y-1 px-3 py-4">
           <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
             Management
           </p>
@@ -568,7 +568,7 @@ export function AdminDashboardClient({
         </header>
 
         {/* Desktop Top Utility Bar */}
-        <div className="hidden lg:flex h-16 items-center justify-between border-b border-neutral-200 bg-white px-8">
+        <div className="sticky top-0 z-20 hidden lg:flex h-16 items-center justify-between border-b border-neutral-200 bg-white px-8">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-neutral-500">
             <span>FlowGuard Admin</span>
             <span>/</span>
@@ -582,6 +582,13 @@ export function AdminDashboardClient({
             >
               View Public Site <ExternalLink className="h-3.5 w-3.5" />
             </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 bg-[#8B1218] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
+            >
+              <LogOut className="h-3.5 w-3.5" /> Sign Out
+            </button>
           </div>
         </div>
 
