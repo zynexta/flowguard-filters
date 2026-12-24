@@ -44,7 +44,7 @@ const CATEGORIES = [
     slug: "inline-water-filter-cartridges",
     description:
       "Sediment, CTO carbon block, GAC, string-wound, pleated, and inline RO water filter cartridges for residential and commercial filtration.",
-    image: "/images/water-filters/wf-t33-inline.jpg",
+    image: "/images/water-filters/fg-wf-001.jpg",
   },
   {
     name: "Coolant Filters",
@@ -428,7 +428,7 @@ async function main() {
       slug: "fg-wf-001-t33-inline-water-filter-cartridge",
       code: "FG-WF-001",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-t33-inline.jpg",
+      image: "/images/water-filters/fg-wf-001.jpg",
       shortDescription:
         "Compact T33 inline post-carbon water filter cartridge engineered for RO systems, water dispensers, and under-sink purifiers.",
       detailedDescription:
@@ -455,7 +455,7 @@ async function main() {
       slug: "fg-wf-002-pp-big-blue-filter-cartridge",
       code: "FG-WF-002",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-pp-sediment.jpg",
+      image: "/images/water-filters/fg-wf-002.jpg",
       shortDescription:
         "High-flow Big Blue melt-blown polypropylene sediment cartridge for heavy-duty whole-house and commercial pre-filtration.",
       detailedDescription:
@@ -482,7 +482,7 @@ async function main() {
       slug: "fg-wf-003-pp-big-blue-filter-cartridge",
       code: "FG-WF-003",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-pp-sediment.jpg",
+      image: "/images/water-filters/fg-wf-003.jpg",
       shortDescription:
         "Heavy-duty Big Blue spun polypropylene sediment cartridge designed for high-volume residential and industrial water lines.",
       detailedDescription:
@@ -509,7 +509,7 @@ async function main() {
       slug: "fg-wf-004-10-inch-pp-filter-cartridge",
       code: "FG-WF-004",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-pp-sediment.jpg",
+      image: "/images/water-filters/fg-wf-004.jpg",
       shortDescription:
         "Standard 10-inch spun polypropylene sediment filter cartridge for first-stage RO and under-sink filtration.",
       detailedDescription:
@@ -536,7 +536,7 @@ async function main() {
       slug: "fg-wf-005-10-inch-pp-filter-cartridge",
       code: "FG-WF-005",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-pp-sediment.jpg",
+      image: "/images/water-filters/fg-wf-005.jpg",
       shortDescription:
         "10-inch fine-grade polypropylene sediment cartridge engineered for suspended solids removal in drinking water systems.",
       detailedDescription:
@@ -563,7 +563,7 @@ async function main() {
       slug: "fg-wf-006-20-inch-pp-filter-cartridge",
       code: "FG-WF-006",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-pp-sediment.jpg",
+      image: "/images/water-filters/fg-wf-006.jpg",
       shortDescription:
         "Extended 20-inch polypropylene sediment filter cartridge for high-capacity commercial RO and building water supply lines.",
       detailedDescription:
@@ -590,7 +590,7 @@ async function main() {
       slug: "fg-wf-007-cto-big-blue-carbon-block-filter-cartridge",
       code: "FG-WF-007",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-cto-carbon.jpg",
+      image: "/images/water-filters/fg-wf-007.jpg",
       shortDescription:
         "High-capacity CTO Big Blue extruded carbon block cartridge for chlorine, taste, odor, and VOC reduction.",
       detailedDescription:
@@ -617,7 +617,7 @@ async function main() {
       slug: "fg-wf-008-cto-big-blue-carbon-block-filter-cartridge",
       code: "FG-WF-008",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-cto-carbon.jpg",
+      image: "/images/water-filters/fg-wf-008.jpg",
       shortDescription:
         "20-inch Big Blue CTO activated carbon block cartridge for high-flow commercial and villa mainline purification.",
       detailedDescription:
@@ -644,7 +644,7 @@ async function main() {
       slug: "fg-wf-009-10-inch-cto-carbon-block-filter-cartridge",
       code: "FG-WF-009",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-cto-carbon.jpg",
+      image: "/images/water-filters/fg-wf-009.jpg",
       shortDescription:
         "Standard 10-inch CTO extruded carbon block cartridge for drinking water chlorine, odor, and chemical reduction.",
       detailedDescription:
@@ -671,7 +671,7 @@ async function main() {
       slug: "fg-wf-010-20-inch-cto-carbon-block-filter-cartridge",
       code: "FG-WF-010",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-cto-carbon.jpg",
+      image: "/images/water-filters/fg-wf-010.jpg",
       shortDescription:
         "20-inch CTO carbon block filter cartridge providing extended chlorine and organic contaminant removal for commercial systems.",
       detailedDescription:
@@ -698,7 +698,7 @@ async function main() {
       slug: "fg-wf-011-10-inch-string-wound-filter-cartridge",
       code: "FG-WF-011",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-string-wound.jpg",
+      image: "/images/water-filters/fg-wf-011.jpg",
       shortDescription:
         "10-inch precision string-wound polypropylene sediment cartridge for high-turbidity water supplies.",
       detailedDescription:
@@ -725,7 +725,7 @@ async function main() {
       slug: "fg-wf-012-10-inch-string-wound-filter-cartridge",
       code: "FG-WF-012",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-string-wound.jpg",
+      image: "/images/water-filters/fg-wf-012.jpg",
       shortDescription:
         "10-inch wound sediment filter cartridge engineered for consistent particle retention and extended service life.",
       detailedDescription:
@@ -752,7 +752,7 @@ async function main() {
       slug: "fg-wf-013-10-inch-string-wound-filter-cartridge",
       code: "FG-WF-013",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-string-wound.jpg",
+      image: "/images/water-filters/fg-wf-013.jpg",
       shortDescription:
         "Heavy-duty 10-inch string-wound cartridge for industrial, commercial, and residential sediment control.",
       detailedDescription:
@@ -779,7 +779,7 @@ async function main() {
       slug: "fg-wf-014-granular-activated-carbon-filter-cartridge",
       code: "FG-WF-014",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-gac-udf.jpg",
+      image: "/images/water-filters/fg-wf-014.jpg",
       shortDescription:
         "Granular Activated Carbon (GAC) cartridge engineered for chlorine, taste, odor, and organic chemical adsorption.",
       detailedDescription:
@@ -806,7 +806,7 @@ async function main() {
       slug: "fg-wf-015-granular-activated-carbon-filter-cartridge",
       code: "FG-WF-015",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-gac-udf.jpg",
+      image: "/images/water-filters/fg-wf-015.jpg",
       shortDescription:
         "High-purity GAC water filter cartridge for under-sink purifiers and multi-stage reverse osmosis systems.",
       detailedDescription:
@@ -833,7 +833,7 @@ async function main() {
       slug: "fg-wf-016-udf-big-blue-gac-filter-cartridge",
       code: "FG-WF-016",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-gac-udf.jpg",
+      image: "/images/water-filters/fg-wf-016.jpg",
       shortDescription:
         "Big Blue UDF granular activated carbon cartridge for high-flow whole-house chlorine and odor treatment.",
       detailedDescription:
@@ -860,7 +860,7 @@ async function main() {
       slug: "fg-wf-017-udf-big-blue-gac-filter-cartridge",
       code: "FG-WF-017",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-gac-udf.jpg",
+      image: "/images/water-filters/fg-wf-017.jpg",
       shortDescription:
         "Heavy-duty Big Blue UDF granular activated carbon cartridge for commercial and villa mainline water treatment.",
       detailedDescription:
@@ -887,7 +887,7 @@ async function main() {
       slug: "fg-wf-018-set-3-piece-water-filter-cartridge-set",
       code: "FG-WF-018 SET",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-3pc-set.jpg",
+      image: "/images/water-filters/fg-wf-018.jpg",
       shortDescription:
         "Complete 3-stage replacement filter cartridge set (PP Sediment + GAC + CTO) for 10-inch RO and under-sink systems.",
       detailedDescription:
@@ -914,7 +914,7 @@ async function main() {
       slug: "fg-wf-019-set-3-piece-water-filter-cartridge-set",
       code: "FG-WF-019 SET",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-3pc-set.jpg",
+      image: "/images/water-filters/fg-wf-019.jpg",
       shortDescription:
         "3-piece replacement water filter cartridge pack engineered for domestic and commercial multi-stage water purifiers.",
       detailedDescription:
@@ -941,7 +941,7 @@ async function main() {
       slug: "fg-wf-020-transparent-mixed-filter-media",
       code: "FG-WF-020",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-mixed-media.jpg",
+      image: "/images/water-filters/fg-wf-020.jpg",
       shortDescription:
         "Multi-layer transparent filter cartridge combining ceramic balls, activated carbon, and ion-exchange resin media.",
       detailedDescription:
@@ -968,7 +968,7 @@ async function main() {
       slug: "fg-wf-021-transparent-mixed-filter-media",
       code: "FG-WF-021",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-mixed-media.jpg",
+      image: "/images/water-filters/fg-wf-021.jpg",
       shortDescription:
         "Transparent multi-media water conditioning cartridge designed for scale reduction and multi-contaminant polishing.",
       detailedDescription:
@@ -995,7 +995,7 @@ async function main() {
       slug: "fg-wf-022-pleated-filter-cartridge",
       code: "FG-WF-022",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-pleated.jpg",
+      image: "/images/water-filters/fg-wf-022.jpg",
       shortDescription:
         "Washable pleated sediment filter cartridge offering high surface area and low pressure drop for clean water flow.",
       detailedDescription:
@@ -1022,7 +1022,7 @@ async function main() {
       slug: "fg-wf-023-pleated-filter-cartridge",
       code: "FG-WF-023",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-pleated.jpg",
+      image: "/images/water-filters/fg-wf-023.jpg",
       shortDescription:
         "High-flow pleated sediment cartridge engineered for residential mainline and commercial pre-filtration.",
       detailedDescription:
@@ -1049,7 +1049,7 @@ async function main() {
       slug: "fg-wf-024-pleated-filter-cartridge",
       code: "FG-WF-024",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-pleated.jpg",
+      image: "/images/water-filters/fg-wf-024.jpg",
       shortDescription:
         "Heavy-duty pleated water filter cartridge designed for high-capacity industrial and commercial sediment control.",
       detailedDescription:
@@ -1076,7 +1076,7 @@ async function main() {
       slug: "fg-wf-025-pleated-filter-cartridge",
       code: "FG-WF-025",
       categoryId: categoryMap["inline-water-filter-cartridges"],
-      image: "/images/water-filters/wf-pleated.jpg",
+      image: "/images/water-filters/fg-wf-025.jpg",
       shortDescription:
         "High-capacity pleated sediment cartridge providing reliable particle capture and long intervals between cleanings.",
       detailedDescription:
