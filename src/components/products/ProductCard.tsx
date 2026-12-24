@@ -17,14 +17,14 @@ export function ProductCard({ product }: ProductCardProps) {
 
       <Link
         href={`/products/${product.slug}`}
-        className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F7F7] border-b border-neutral-100"
+        className="relative aspect-[4/3] w-full overflow-hidden bg-white border-b border-neutral-100"
       >
         <Image
           src={product.image}
           alt={product.name}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
         />
         <span className="absolute left-2 top-2 sm:left-3 sm:top-3 bg-[#171717] px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[10px] sm:text-[11px] font-bold tracking-wider text-white">
           {product.code}

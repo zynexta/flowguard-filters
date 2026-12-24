@@ -154,7 +154,7 @@ export default async function ProductDetailPage({
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
+                    className="object-contain p-3"
                   />
                   <span className="absolute left-4 top-4 bg-[#171717] px-3 py-1.5 font-mono text-xs font-bold tracking-wider text-white">
                     {product.code}

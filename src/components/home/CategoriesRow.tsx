@@ -76,14 +76,14 @@ export function CategoriesRow({ categories }: CategoriesRowProps) {
                 href={`/products?category=${cat.slug}`}
                 className="group flex w-full flex-col border-2 border-[#8B1218] bg-white transition-all duration-200 hover:-translate-y-1 hover:border-[#A3161D] hover:shadow-[0_0_24px_rgba(139,18,24,0.35)]"
               >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F7F7] border-b border-neutral-100">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-white border-b border-neutral-100">
                 {cat.image && (
                   <Image
                     src={cat.image}
                     alt={cat.name}
                     fill
                     sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 17vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
                   />
                 )}
                 <span className="absolute right-2 top-2 bg-[#171717]/90 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
