@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Phone, MapPin, Building2, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Phone, MapPin, Building2, ArrowUpRight, ShieldCheck, Lock } from "lucide-react";
 import { FlowGuardLogo } from "@/components/brand/FlowGuardLogo";
 import { T } from "@/components/i18n/T";
 import { COMPANY_INFO, buildWhatsAppUrl } from "@/lib/constants";
@@ -52,11 +52,6 @@ export function Footer() {
               <li>
                 <Link href="/contact" className="text-neutral-300 hover:text-white transition-colors">
                   Contact &amp; Enquiries
-                </Link>
-              </li>
-              <li>
-                <Link href="/admin" className="text-neutral-400 hover:text-[#8B1218] transition-colors">
-                  Admin Portal
                 </Link>
               </li>
             </ul>
@@ -165,9 +160,19 @@ export function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {COMPANY_INFO.legalName}. All rights reserved.
           </p>
-          <p className="tracking-wider uppercase text-[11px] text-[#BFC0C2]">
-            {COMPANY_INFO.tagline}
-          </p>
+          <div className="flex items-center gap-3">
+            <p className="tracking-wider uppercase text-[11px] text-[#BFC0C2]">
+              {COMPANY_INFO.tagline}
+            </p>
+            <Link
+              href="/admin"
+              title="Admin Portal"
+              aria-label="Admin Portal"
+              className="inline-flex h-7 w-7 items-center justify-center border border-neutral-800 text-neutral-500 hover:border-[#8B1218] hover:text-white transition-colors"
+            >
+              <Lock className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
