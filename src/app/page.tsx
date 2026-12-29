@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
+  Download,
   ShieldCheck,
   History,
   Layers,
@@ -205,6 +206,14 @@ export default async function HomePage() {
                 >
                   <T k="home.about.overview" />
                 </Link>
+                <a
+                  href="/FlowGuard-Filters-Company-Brochure.pdf"
+                  download="FlowGuard-Filters-Company-Brochure.pdf"
+                  className="inline-flex items-center gap-2 border border-[#8B1218] bg-[#8B1218]/5 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#8B1218] hover:bg-[#8B1218] hover:text-white transition-colors"
+                >
+                  <Download className="h-4 w-4" />
+                  <T k="home.about.brochure" />
+                </a>
               </div>
             </ScrollReveal>
 

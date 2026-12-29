@@ -48,6 +48,7 @@ export const TRANSLATIONS = {
     "home.about.point4": "Direct Enquiry & Part Verification",
     "home.about.browse": "Browse Full Catalogue",
     "home.about.overview": "Brand Overview",
+    "home.about.brochure": "Download Brochure",
     "home.about.packaging": "Official Brand Packaging",
 
     "home.categories.eyebrow": "Filtration Systems",
@@ -137,6 +138,7 @@ export const TRANSLATIONS = {
     "home.about.point4": "استفسار مباشر ومطابقة أرقام القطع",
     "home.about.browse": "تصفح الكتالوج الكامل",
     "home.about.overview": "نبذة عن العلامة",
+    "home.about.brochure": "تحميل الكتيب",
     "home.about.packaging": "التغليف الرسمي للعلامة",
 
     "home.categories.eyebrow": "أنظمة الترشيح",

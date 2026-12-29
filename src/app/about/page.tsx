@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { ArrowRight, ShieldCheck, Layers, Target, Award } from "lucide-react";
+import { ArrowRight, Download, ShieldCheck, Layers, Target, Award } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { COMPANY_INFO, buildWhatsAppUrl } from "@/lib/constants";
@@ -101,6 +101,14 @@ export default function AboutPage() {
                   className="inline-flex items-center gap-2 border border-neutral-300 px-6 py-3 text-xs font-bold uppercase tracking-wider text-neutral-900 hover:border-neutral-900 transition-colors"
                 >
                   Contact Our Team
+                </a>
+                <a
+                  href="/FlowGuard-Filters-Company-Brochure.pdf"
+                  download="FlowGuard-Filters-Company-Brochure.pdf"
+                  className="inline-flex items-center gap-2 border border-[#8B1218] bg-[#8B1218]/5 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#8B1218] hover:bg-[#8B1218] hover:text-white transition-colors"
+                >
+                  <Download className="h-4 w-4" />
+                  Download Brochure
                 </a>
               </div>
             </div>
