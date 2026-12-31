@@ -57,7 +57,7 @@ export function CategoriesRow({ categories }: CategoriesRowProps) {
       <div
         ref={scrollRef}
         onScroll={updateScrollHints}
-        className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:flex xl:flex-nowrap xl:gap-4 xl:overflow-x-auto xl:pb-2 xl:snap-x xl:snap-mandatory xl:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="grid grid-cols-2 gap-3 pt-1.5 pb-3 sm:grid-cols-3 sm:gap-4 xl:flex xl:flex-nowrap xl:gap-4 xl:overflow-x-auto xl:pt-2 xl:pb-4 xl:snap-x xl:snap-mandatory xl:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {categories.map((cat, idx) => {
           const count = cat._count?.products ?? 0;
@@ -80,7 +80,7 @@ export function CategoriesRow({ categories }: CategoriesRowProps) {
             >
               <Link
                 href={`/products?category=${cat.slug}`}
-                className="group flex w-full flex-col border-2 border-[#8B1218] bg-white transition-all duration-200 hover:-translate-y-1 hover:border-[#A3161D] hover:shadow-[0_0_24px_rgba(139,18,24,0.35)]"
+                className="group flex w-full flex-col border-2 border-[#8B1218] bg-white transition-all duration-200 hover:-translate-y-1 hover:border-[#C41E27] hover:shadow-[0_0_24px_rgba(139,18,24,0.45)]"
               >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-white border-b border-neutral-100">
                 {cat.image && (
