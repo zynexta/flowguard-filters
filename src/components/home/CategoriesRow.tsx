@@ -50,6 +50,8 @@ export function CategoriesRow({ categories }: CategoriesRowProps) {
     );
   }
 
+  const isScrollable = categories.length > 6;
+
   return (
     <div className="relative mt-8 sm:mt-10">
       <div
@@ -70,7 +72,11 @@ export function CategoriesRow({ categories }: CategoriesRowProps) {
                 delay: Math.min(idx * 0.06, 0.36),
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="flex xl:w-[calc((100%-80px)/6)] xl:shrink-0 xl:snap-start"
+              className={`flex ${
+                isScrollable
+                  ? "xl:w-[calc((100%-80px)/6)] xl:shrink-0 xl:snap-start"
+                  : "xl:flex-1 xl:min-w-0"
+              }`}
             >
               <Link
                 href={`/products?category=${cat.slug}`}
