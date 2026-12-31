@@ -25,8 +25,8 @@ export const productSchema = z.object({
     .regex(/^[a-z0-9-]+$/, "Slug must contain only lowercase letters, numbers, and hyphens")
     .optional(),
   code: z.string().trim().min(2, "Product code / SKU is required").max(60),
-  shortDescription: z.string().trim().min(5, "Short description is required").max(320),
-  detailedDescription: z.string().trim().min(10, "Detailed description is required").max(4000),
+  shortDescription: z.string().trim().min(2, "Short description must be at least 2 characters").max(320),
+  detailedDescription: z.string().trim().min(2, "Detailed description must be at least 2 characters").max(4000),
   image: z.string().trim().min(1, "Product image is required").max(500),
   features: z.array(z.string().trim().min(1)).default([]),
   specifications: z.record(z.string(), z.string()).default({}),

@@ -285,7 +285,11 @@ export function AdminDashboardClient({
       });
       const data = await res.json();
       if (!res.ok) {
-        showToast("error", data.error || "Failed to save product");
+        const fieldErrors = data.details?.fieldErrors as Record<string, string[]> | undefined;
+        const firstFieldMsg = fieldErrors
+          ? Object.values(fieldErrors).flat().find(Boolean)
+          : undefined;
+        showToast("error", firstFieldMsg || data.error || "Failed to save product");
         return;
       }
 
