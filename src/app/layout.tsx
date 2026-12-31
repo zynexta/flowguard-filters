@@ -55,9 +55,9 @@ export const metadata: Metadata = {
       "Automotive air, oil, fuel, cabin/AC, coolant & inline water filtration solutions by FLOW GUARD AUTO ACCESSORIES TRADING L.L.C.",
     images: [
       {
-        url: "/images/flowguard-packaging.jpg",
+        url: "/images/og-share.jpg",
         width: 1200,
-        height: 800,
+        height: 675,
         type: "image/jpeg",
         alt: "FlowGuard Filters — Automotive & Water Filtration",
       },
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     title: "FlowGuard Filters | Quality Filtration For A Cleaner Tomorrow",
     description:
       "Automotive air, oil, fuel, cabin/AC, coolant & inline water filtration solutions by FLOW GUARD AUTO ACCESSORIES TRADING L.L.C.",
-    images: ["/images/flowguard-packaging.jpg"],
+    images: ["/images/og-share.jpg"],
   },
   robots: {
     index: true,
