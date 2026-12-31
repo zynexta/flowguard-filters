@@ -99,7 +99,7 @@ export function FeaturedProductsRow({ products }: FeaturedProductsRowProps) {
         <div
           ref={scrollRef}
           onScroll={updateScrollHints}
-          className="flex snap-x snap-mandatory gap-3 sm:gap-5 overflow-x-auto pb-2 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory gap-3 sm:gap-5 overflow-x-auto pt-2 pb-4 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {products.map((product, idx) => (
             <motion.div
