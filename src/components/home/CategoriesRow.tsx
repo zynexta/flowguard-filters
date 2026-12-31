@@ -89,7 +89,7 @@ export function CategoriesRow({ categories }: CategoriesRowProps) {
                     alt={cat.name}
                     fill
                     sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 17vw"
-                    className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 )}
                 <span className="absolute right-2 top-2 bg-[#171717]/90 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
