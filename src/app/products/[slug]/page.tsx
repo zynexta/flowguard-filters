@@ -38,7 +38,14 @@ export async function generateMetadata({
   }
   return {
     title: `${product.name} (${product.code})`,
-    description: product.shortDescription,
+    description: `${product.shortDescription} — Part Code: ${product.code}. Supplied by ${COMPANY_INFO.brandName}, Dubai, U.A.E.`,
+    keywords: [
+      product.code,
+      product.name,
+      product.category.name,
+      COMPANY_INFO.brandName,
+      "Automotive Filters Dubai",
+    ],
     alternates: {
       canonical: `/products/${product.slug}`,
     },
@@ -96,10 +103,26 @@ export default async function ProductDetailPage({
     mpn: product.code,
     category: product.category.name,
     description: product.detailedDescription,
-    image: product.image,
+    image: imageUrl,
+    url: productUrl,
     brand: {
       "@type": "Brand",
       name: COMPANY_INFO.brandName,
+    },
+    manufacturer: {
+      "@type": "Organization",
+      name: COMPANY_INFO.legalName,
+    },
+    offers: {
+      "@type": "Offer",
+      url: productUrl,
+      availability: product.isAvailable
+        ? "https://schema.org/InStock"
+        : "https://schema.org/PreOrder",
+      seller: {
+        "@type": "Organization",
+        name: COMPANY_INFO.legalName,
+      },
     },
   };
 

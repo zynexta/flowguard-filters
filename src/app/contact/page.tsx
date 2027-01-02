@@ -1,9 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Phone, MapPin, Building2, MessageSquare, Navigation } from "lucide-react";
+import { Phone, MapPin, Building2, MessageSquare, Navigation, ExternalLink } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { FlowGuardLogo } from "@/components/brand/FlowGuardLogo";
 import { COMPANY_INFO, buildWhatsAppUrl } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -48,7 +49,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
       {/* Main Content */}
       <section className="py-14 lg:py-20 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-8 lg:gap-12 lg:grid-cols-12 lg:items-stretch">
             {/* Left: Official Company Details + Map Placeholder */}
             <div className="lg:col-span-5 space-y-6">
               <div className="border border-neutral-200 bg-[#F6F7F8] p-6 sm:p-8">
@@ -117,30 +118,44 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 </div>
               </div>
 
-              {/* Google Maps Integration Placeholder */}
-              <div className="border border-dashed border-neutral-300 bg-[#F6F7F8] p-6">
-                <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#171717] text-white">
-                    <Navigation className="h-5 w-5 text-[#8B1218]" />
+              {/* Google Maps Location */}
+              <div className="border border-neutral-200 border-t-4 border-t-[#8B1218] bg-[#171717] text-white overflow-hidden">
+                <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/10">
+                  <div className="flex items-center gap-2.5">
+                    <Navigation className="h-4 w-4 text-[#8B1218] shrink-0" />
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider text-white">
+                        Dubai Location Map
+                      </p>
+                      <p className="text-[11px] text-neutral-400">
+                        {COMPANY_INFO.building}, {COMPANY_INFO.location}, Plot {COMPANY_INFO.plotNumber}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-neutral-900">
-                      Location Map Placeholder
-                    </p>
-                    <p className="mt-1 text-sm text-neutral-600">
-                      {COMPANY_INFO.building}, {COMPANY_INFO.location}, Plot Number:{" "}
-                      {COMPANY_INFO.plotNumber}.
-                    </p>
-                    <p className="mt-2 text-xs text-neutral-500">
-                      Exact Google Maps pin embed will be connected once verified map coordinates are provided.
-                    </p>
-                  </div>
+                  <a
+                    href="https://maps.google.com/?q=Muhaisanah+Fourth+Dubai+UAE"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1.5 bg-[#8B1218] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
+                  >
+                    Open Map
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+                <div className="aspect-[16/10] w-full bg-[#1F1F22]">
+                  <iframe
+                    title="FlowGuard Filters — Muhaisanah Fourth, Dubai Location"
+                    src="https://maps.google.com/maps?q=Muhaisanah+Fourth+Dubai+UAE&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="h-full w-full border-0"
+                  />
                 </div>
               </div>
             </div>
 
-            {/* Right: Enquiry Form */}
-            <div className="lg:col-span-7">
+            {/* Right: Enquiry Form + Brand Assurance Card */}
+            <div className="lg:col-span-7 flex flex-col gap-6">
               <div className="border border-neutral-200 bg-white p-6 sm:p-8 shadow-xs">
                 <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8B1218]">
                   Send a Message
@@ -153,6 +168,16 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 </p>
 
                 <ContactForm initialProductCode={initialProductCode} />
+              </div>
+
+              {/* Clean Brand Logo Mark on White Background */}
+              <div className="hidden lg:flex flex-1 flex-col items-center justify-center py-6 text-center">
+                <div className="scale-125">
+                  <FlowGuardLogo variant="light" />
+                </div>
+                <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.22em] text-neutral-400">
+                  {COMPANY_INFO.tagline}
+                </p>
               </div>
             </div>
           </div>
