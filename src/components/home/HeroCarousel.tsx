@@ -160,17 +160,17 @@ export function HeroCarousel() {
                   {t(slide.descKey)}
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                   <Link
                     href={slide.ctaHref}
-                    className="inline-flex items-center gap-2 bg-[#8B1218] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#680C11]"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#8B1218] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#680C11]"
                   >
                     {t(slide.ctaKey)}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 border border-[#BFC0C2]/50 bg-black/40 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-xs transition-colors hover:border-white hover:bg-white hover:text-[#171717]"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-[#BFC0C2]/50 bg-black/40 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-xs transition-colors hover:border-white hover:bg-white hover:text-[#171717]"
                   >
                     {t("nav.enquire")}
                   </Link>

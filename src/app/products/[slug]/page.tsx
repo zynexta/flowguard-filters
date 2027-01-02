@@ -112,7 +112,7 @@ export default async function ProductDetailPage({
       {/* Breadcrumb Bar */}
       <div className="border-b border-neutral-200 bg-[#F6F7F8]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8 text-xs">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-neutral-500">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 gap-y-1 text-neutral-500">
             <Link href="/" className="hover:text-[#8B1218] transition-colors">
               Home
             </Link>
@@ -211,25 +211,25 @@ export default async function ProductDetailPage({
                   Request pricing, bulk availability, or fitment verification for{" "}
                   <strong>{product.name}</strong> ({product.code}).
                 </p>
-                <div className="mt-4 flex flex-wrap gap-3">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
                   <a
                     href={whatsappEnquiryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 bg-[#8B1218] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#8B1218] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
                   >
                     <MessageSquare className="h-4 w-4" />
                     Enquire on WhatsApp
                   </a>
                   <Link
                     href={`/contact?product=${encodeURIComponent(product.code)}`}
-                    className="inline-flex flex-1 sm:flex-none items-center justify-center gap-2 bg-[#171717] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-black transition-colors"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#171717] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-black transition-colors"
                   >
                     Send Enquiry Form
                   </Link>
                   <a
                     href={COMPANY_INFO.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 border border-neutral-300 bg-white px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-neutral-900 hover:border-neutral-900 transition-colors"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-neutral-300 bg-white px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-neutral-900 hover:border-neutral-900 transition-colors"
                   >
                     <Phone className="h-4 w-4 text-[#8B1218]" />
                     Call

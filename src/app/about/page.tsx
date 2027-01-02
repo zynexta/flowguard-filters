@@ -87,10 +87,10 @@ export default function AboutPage() {
                 engine operation and straightforward trade ordering.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2 bg-[#8B1218] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#8B1218] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#680C11] transition-colors"
                 >
                   Explore Product Catalogue <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -98,14 +98,14 @@ export default function AboutPage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-neutral-300 px-6 py-3 text-xs font-bold uppercase tracking-wider text-neutral-900 hover:border-neutral-900 transition-colors"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-neutral-300 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-neutral-900 hover:border-neutral-900 transition-colors"
                 >
                   Contact Our Team
                 </a>
                 <a
                   href="/FlowGuard-Filters-Company-Brochure.pdf"
                   download="FlowGuard-Filters-Company-Brochure.pdf"
-                  className="inline-flex items-center gap-2 border border-[#8B1218] bg-[#8B1218]/5 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#8B1218] hover:bg-[#8B1218] hover:text-white transition-colors"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 border border-[#8B1218] bg-[#8B1218]/5 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#8B1218] hover:bg-[#8B1218] hover:text-white transition-colors"
                 >
                   <Download className="h-4 w-4" />
                   Download Brochure

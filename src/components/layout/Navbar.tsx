@@ -92,7 +92,7 @@ export function Navbar() {
       </div>
 
       {/* Main Navigation Row */}
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
         {/* Left: Brand Logo */}
         <Link href="/" aria-label="FlowGuard Filters Home" className="shrink-0">
           <FlowGuardLogo variant="light" />
@@ -185,7 +185,7 @@ export function Navbar() {
         </nav>
 
         {/* Right: Language Toggle + Desktop Search + Enquiry CTA + Mobile Controls */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3">
           <div className="hidden md:inline-flex">
             <LanguageToggle />
           </div>
